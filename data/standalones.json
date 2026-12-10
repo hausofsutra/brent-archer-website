@@ -1,0 +1,210 @@
+{
+  "standalone_novels": [
+    {
+      "title": "Throuple Honey",
+      "year": "2024",
+      "genre": "Gay Contemporary Romance",
+      "featured": true,
+      "cover_url": "https://brentarcher.net/wp-content/uploads/2026/01/HERO_Throuple-Honey_eBook_1600x2560.jpg",
+      "blurb": "Widowed firefighter Shane has been carrying his grief for years when he accepts a beekeeper position on a remote farm. What he doesn't expect are farm owners Dante and Emmett — two men still grieving a loss of their own — and feelings that have no clean, conventional shape.",
+      "blurb_extended": "Throuple Honey is a tender, sensual, and emotionally generous story about love that refuses to fit into a box, and the courage it takes to let it in anyway.",
+      "amazon_url": "https://www.amazon.com/Throuple-Honey-Brent-Archer-ebook/dp/B0CRK9VQ7B",
+      "kobo_url": "https://www.kobo.com/us/en/ebook/throuple-honey",
+      "print_url": "https://www.amazon.com/Throuple-Honey-Brent-Archer/dp/B0CRV35N3Z"
+    }
+  ],
+  "golden_sceptre": [
+    {
+      "number": "1",
+      "title": "The Bastard's Key",
+      "year": "2015",
+      "cover_url": "https://brentarcher.net/wp-content/uploads/2014/07/TheBastardsKey_333x500-199x300.jpg",
+      "blurb": "A blind date with Anton Barrett leads Heath Firestone into murder, international treasure hunting, and ancestral secrets.",
+      "out_of_print": true
+    },
+    {
+      "number": "2",
+      "title": "Pennington's Conquest",
+      "year": "2016",
+      "cover_url": "https://brentarcher.net/wp-content/uploads/2014/07/PENNINGTONSQUEST200X300.jpg",
+      "blurb": "Heath Firestone and boyfriend Anton Barrett face ruthless Justin Pennington's quest for golden scepter gems to fulfill an ancient prophecy.",
+      "out_of_print": true
+    },
+    {
+      "number": "3",
+      "title": "The Hurricane's Triangle",
+      "year": "2017",
+      "cover_url": "https://brentarcher.net/wp-content/uploads/2014/07/THEHURRICANESTRIANGLE_S.jpg",
+      "blurb": "Heath Firestone returns to Seattle at Anton Barrett's request for another mystery involving the golden scepter and stolen jewels.",
+      "out_of_print": true
+    }
+  ],
+  "anthologies": [
+    {
+      "year": "2026",
+      "anthology_title": "Romance in Summer",
+      "story_title": "Rubbed The Right Way",
+      "cover_url": "https://brentarcher.net/wp-content/uploads/2026/05/669660815_1403463571467800_2792451317705015482_n.jpg",
+      "blurb": "Massage therapist Nick and professor Pete's summer romance across England, deepening before Nick's brother's wedding in France.",
+      "amazon_url": "https://www.amazon.com/dp/B0GX2TS988",
+      "kobo_url": "https://www.kobo.com/us/en/ebook/romance-in-summer",
+      "print_url": "https://www.amazon.com/Romance-Summer-Queer-Anthology-Morton/dp/B0H2836GSS",
+      "out_of_print": false
+    },
+    {
+      "year": "2025",
+      "anthology_title": "Romance in Winter",
+      "story_title": "Frank's Buon Natale",
+      "cover_url": "https://brentarcher.net/wp-content/uploads/2025/12/Romance-In-Winter-cover.jpg",
+      "blurb": "Frank Raleigh spends Christmas with boyfriend Kent's family — until family tension erupts over Frank's past and threatens to unravel everything.",
+      "amazon_url": "https://www.amazon.com/Romance-Winter-Queer-Anthology-Book-ebook/dp/B0G2B77D7L",
+      "kobo_url": "https://www.kobo.com/us/en/ebook/romance-in-winter",
+      "print_url": "https://www.amazon.com/Romance-Winter-Queer-Anthology-Morton/dp/B0FT7811PQ",
+      "out_of_print": false
+    },
+    {
+      "year": "2025",
+      "anthology_title": "Romance is a Drag",
+      "story_title": "Jake's Tryst",
+      "cover_url": "https://brentarcher.net/wp-content/uploads/2025/03/Romance-Is-A-Drag-Anthology-cover.jpg",
+      "blurb": "Soccer star Jake meets drag performer Brodie and sets out to convince him to break his strict no-repeat rule — one performance at a time.",
+      "amazon_url": "https://www.amazon.com/Romance-Drag-Queer-Anthology-Book-ebook/dp/B0D5PH6HCR",
+      "kobo_url": "https://www.kobo.com/us/en/ebook/romance-is-a-drag",
+      "print_url": "https://www.amazon.com/Romance-Queer-Anthology-Shane-Morton/dp/B0F1HX3M1V",
+      "out_of_print": false
+    },
+    {
+      "year": "2024",
+      "anthology_title": "Secret Identities: Boys Behaving Badly #8",
+      "story_title": "Masquerade",
+      "cover_url": "https://brentarcher.net/wp-content/uploads/2024/09/Secret-Identities-A-Boys-Behaving-Badly-Anthology-8.jpg",
+      "blurb": "A coffee shop owner fleeing mafia hitmen finds himself at a masquerade ball — and in the arms of a mysterious stranger who may be the only person who can keep him alive.",
+      "amazon_url": "https://www.amazon.com/dp/B0DBJ47ND6/",
+      "kobo_url": "https://www.kobo.com/us/en/ebook/secret-identities-8",
+      "print_url": "https://www.amazon.com/Secret-Identities-Behaving-Badly-Anthology/dp/B0DBL2CM96",
+      "out_of_print": false
+    },
+    {
+      "year": "2016",
+      "anthology_title": "Best Gay Erotica Vol. 2: Warriors & Warlords",
+      "story_title": "The Orkney Landing",
+      "cover_url": "https://brentarcher.net/wp-content/uploads/2014/07/BGEWarlordsWarriorsCover-200x300.jpg",
+      "blurb": "Viking warriors Harold Sigurdsen and Thorjus Halvorsen acquire slave Talorc during an Orkney Islands raid — and find more than conquest.",
+      "amazon_url": "https://www.amazon.com/Best-Gay-Erotica-Year-2/dp/1627781587",
+      "kobo_url": "",
+      "print_url": "",
+      "out_of_print": false
+    },
+    {
+      "year": "2018",
+      "anthology_title": "Cowboy Up Anthology",
+      "story_title": "Cattle In The Corn",
+      "cover_url": "https://brentarcher.net/wp-content/uploads/2014/07/Cowboy-Up-Cleis-199x300.jpg",
+      "blurb": "A tornado forces a rancher and his neighbor together — rebuilding starts with the land, but love follows close behind.",
+      "amazon_url": "https://www.amazon.com/Cowboy-Up-Gay-Erotic-Stories/dp/1627782400",
+      "kobo_url": "",
+      "print_url": "",
+      "out_of_print": false
+    },
+    {
+      "year": "2016",
+      "anthology_title": "Gym Boys Anthology",
+      "story_title": "The Artistry of Steam",
+      "cover_url": "https://brentarcher.net/wp-content/uploads/2014/07/GymBoys2015-205x300.jpg",
+      "blurb": "Bryan's encounter with Todd in a steam room takes a series of unexpected and electric turns.",
+      "amazon_url": "http://www.amazon.com/Gym-Boys-Gay-Erotic-Stories/dp/1627781242",
+      "kobo_url": "",
+      "print_url": "",
+      "out_of_print": false
+    },
+    {
+      "year": "2014",
+      "anthology_title": "Men of the Manor",
+      "story_title": "Seducing the Footman",
+      "cover_url": "https://brentarcher.net/wp-content/uploads/2014/07/Men-of-the-Manor-cover-206x300.jpg",
+      "blurb": "A lord's son and his family's handsome footman engage in a slow, charged game of seduction.",
+      "amazon_url": "http://www.amazon.com/Men-Manor-Encounters-Upstairs-Downstairs/dp/1627780661",
+      "kobo_url": "",
+      "print_url": "",
+      "out_of_print": false
+    },
+    {
+      "year": "2015",
+      "anthology_title": "Take This Man Anthology",
+      "story_title": "A Ride Home",
+      "cover_url": "https://brentarcher.net/wp-content/uploads/2014/07/TakeThisMan-206x300.jpg",
+      "blurb": "College student Bryant meets Alan on his very first day in Seattle, and the city opens up in ways he never expected.",
+      "amazon_url": "http://www.amazon.com/Take-This-Man-Romance-Stories/dp/1627780858",
+      "kobo_url": "",
+      "print_url": "",
+      "out_of_print": false
+    },
+    {
+      "year": "2014",
+      "anthology_title": "Flappers, Jazz & Valentino",
+      "story_title": "Aboard the Aquitania",
+      "cover_url": "https://brentarcher.net/wp-content/uploads/2014/07/Flappers-Jazz-and-Valentino-book-cover.jpg",
+      "blurb": "Three friends journey across the ocean aboard the liner Aquitania in the 1920s — an era of jazz, freedom, and possibility.",
+      "amazon_url": "http://www.amazon.com/Flappers-Jazz-Valentino-Lola-White-ebook/dp/B00MI7FXNM/",
+      "kobo_url": "",
+      "print_url": "",
+      "out_of_print": false
+    },
+    {
+      "year": "2015",
+      "anthology_title": "Homeboys Anthology",
+      "story_title": "Paying for Protection",
+      "cover_url": "https://brentarcher.net/wp-content/uploads/2014/07/Homeboys-206x300.jpg",
+      "blurb": "Deli owner Thayne must navigate a dangerous negotiation with a local gang — and discover who's really looking out for him.",
+      "amazon_url": "http://www.amazon.com/Homeboys-Urban-Erotica-Shane-Allison-ebook/dp/B00NE6QWMW/",
+      "kobo_url": "",
+      "print_url": "",
+      "out_of_print": false
+    },
+    {
+      "year": "2014",
+      "anthology_title": "Men On The Make Anthology",
+      "story_title": "Justin's Orgy",
+      "cover_url": "https://brentarcher.net/wp-content/uploads/2014/07/MenontheMake-207x300.jpg",
+      "blurb": "Matt's unexpected overnight stay serves as warmup to a planned four-man orgy — with surprising role changes along the way.",
+      "amazon_url": "https://www.amazon.com/Men-Make-Gay-Erotic-Stories/dp/1627780505",
+      "kobo_url": "",
+      "print_url": "",
+      "out_of_print": false
+    },
+    {
+      "year": "2012",
+      "anthology_title": "Virgin Ass Anthology",
+      "story_title": "Dear Bryan",
+      "cover_url": "https://brentarcher.net/wp-content/uploads/2014/07/Virgin_Ass.jpg",
+      "blurb": "Bryan's first England summer study abroad teaches him unexpected lessons — Brent's debut published story.",
+      "amazon_url": "",
+      "kobo_url": "",
+      "print_url": "",
+      "out_of_print": true
+    }
+  ],
+  "out_of_print_standalones": [
+    {
+      "title": "Summer Stalked",
+      "year": "2016",
+      "publisher": "MuseItHOT Publishing",
+      "cover_url": "https://brentarcher.net/wp-content/uploads/2014/07/SUMMERSTALKED200X300.jpg",
+      "blurb": "Luke Augustin fights for his life at a secluded cabin to prove his best friend's innocence."
+    },
+    {
+      "title": "The Christmas Proposal",
+      "year": "2014",
+      "publisher": "MuseItHOT",
+      "cover_url": "https://brentarcher.net/wp-content/uploads/2014/07/TheChristmasProposal-300-DPI-WBanner-200x300.jpg",
+      "blurb": "On Christmas Eve, Luke Mitchell prepares a surprise for boyfriend Taylor Jackson."
+    },
+    {
+      "title": "Halfway Out Of The Dark",
+      "year": "2014",
+      "publisher": "MuseItHOT",
+      "cover_url": "https://brentarcher.net/wp-content/uploads/2014/07/HalfwayOutOfTheDark_200x300.jpg",
+      "blurb": "Shawn Templeton stumbles into farmer Mark Jennings' life during a snowstorm in post-WWIII Montana."
+    }
+  ]
+}
