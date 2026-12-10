@@ -190,9 +190,9 @@
             <a href="https://www.facebook.com/brent.archerauthor" class="btn btn-outline" target="_blank" rel="noopener">Message on Facebook</a>
           </div>
 
-          <!-- Contact form placeholder -->
-          <!-- TODO: Connect a form service (Netlify Forms, Formspree, etc.) -->
-          <form name="contact" method="POST" action="#" style="text-align:left; display:flex; flex-direction:column; gap:var(--sp-sm);">
+          <form name="contact" method="POST" action="/thank-you.html" data-netlify="true" netlify-honeypot="bot-field" style="text-align:left; display:flex; flex-direction:column; gap:var(--sp-sm);">
+            <input type="hidden" name="form-name" value="contact">
+            <p style="display:none"><label>Don't fill this out: <input name="bot-field"></label></p>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-sm);">
               <div>
                 <label for="name" style="font-size:.8rem; color:var(--color-text-muted); display:block; margin-bottom:.4em; letter-spacing:.05em; text-transform:uppercase;">Name</label>
@@ -230,8 +230,7 @@
               <button type="submit" class="btn btn-primary">Send Message</button>
             </div>
             <p style="font-size:.78rem; color:var(--color-text-faint); max-width:none; text-align:center; margin-top:var(--sp-xs);">
-              <!-- TODO: Connect Netlify Forms or Formspree to make this form functional -->
-              Form functionality requires Netlify Forms or a similar service. See README for setup.
+              Brent typically responds within 2–3 business days.
             </p>
           </form>
         </div>

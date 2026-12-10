@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Message Sent — Brent Archer</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://brentarcher.net/thank-you.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,700&family=Lora:ital,wght@1,400&family=Manrope:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,700&family=Lora:ital,wght@1,400&family=Manrope:wght@400;500;600&display=swap"></noscript>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="site-nav scrolled" id="site-nav" role="navigation" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="Brent Archer — Home">
+        <img src="https://brentarcher.net/wp-content/uploads/2024/05/Brent-Archer-logo-Large.png" alt="Brent Archer" class="nav-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <span class="nav-logo-text" style="display:none">Brent Archer</span>
+      </a>
+      <button class="nav-mobile-toggle" id="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="nav-dropdown">
+          <a href="#" class="nav-dropdown-toggle">Books <span class="nav-arrow">&#9660;</span></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="rain-city-tales.html">Rain City Tales</a></li>
+            <li><a href="black-rock-cult.html">Black Rock Cult</a></li>
+            <li><a href="standalones.html">Standalones &amp; More</a></li>
+          </ul>
+        </li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="connect.html">Connect</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="page-hero">
+      <div class="container" style="text-align:center;">
+        <span class="label">Message Received</span>
+        <h1>Thanks for reaching out!</h1>
+        <p class="lead">Brent will be in touch within 2&ndash;3 business days.</p>
+        <div style="margin-top:var(--sp-lg); display:flex; gap:var(--sp-sm); justify-content:center; flex-wrap:wrap;">
+          <a href="index.html" class="btn btn-primary">Back to Home</a>
+          <a href="rain-city-tales.html" class="btn btn-outline">Explore the Books</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; <span id="year"></span> Brent Archer. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="js/main.js"></script>
+</body>
+</html>
