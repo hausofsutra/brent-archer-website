@@ -1,0 +1,67 @@
+{
+  "events": [
+    {
+      "date": "2026-11-28",
+      "name": "Jingle Bell Book Bash",
+      "venue": "We Be Book'n",
+      "city": "Monroe",
+      "state": "WA",
+      "ticket_url": "",
+      "poster_url": "https://brentarcher.net/wp-content/uploads/2026/11/Jingle-Bell-Book-Bash-We-Be-Bookn-Monroe-WA-November-28-2026.png"
+    },
+    {
+      "date": "2026-12-06",
+      "name": "Holidays and HEAs",
+      "venue": "Beguiled Books",
+      "city": "Seattle",
+      "state": "WA",
+      "ticket_url": "",
+      "poster_url": "https://brentarcher.net/wp-content/uploads/2026/11/Beguiled-Books-Dec-6-2026.png"
+    },
+    {
+      "date": "2026-12-12",
+      "name": "We're Going Down With Our Ships",
+      "venue": "",
+      "city": "Olympia",
+      "state": "WA",
+      "ticket_url": "",
+      "poster_url": "https://brentarcher.net/wp-content/uploads/2026/11/Going-Down-With-Our-Ships-Dec-12-2026-Olympia-WA.png"
+    },
+    {
+      "date": "2027-02-27",
+      "name": "Swoon & Sin",
+      "venue": "JupiterNEXT",
+      "city": "Portland",
+      "state": "OR",
+      "ticket_url": "",
+      "poster_url": ""
+    },
+    {
+      "date": "2027-07-10",
+      "name": "Emerald City Romance Reader Event",
+      "venue": "South Seattle College",
+      "city": "Seattle",
+      "state": "WA",
+      "ticket_url": "",
+      "poster_url": ""
+    },
+    {
+      "date": "2027-10-02",
+      "name": "NW Book Fair",
+      "venue": "Heathman Lodge",
+      "city": "Vancouver",
+      "state": "WA",
+      "ticket_url": "",
+      "poster_url": ""
+    },
+    {
+      "date": "2027-10-14",
+      "name": "Hollywood Gliterature",
+      "venue": "Hollywood Roosevelt Hotel",
+      "city": "Hollywood",
+      "state": "CA",
+      "ticket_url": "",
+      "poster_url": ""
+    }
+  ]
+}

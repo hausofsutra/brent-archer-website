@@ -1,0 +1,47 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: "events"
+    label: "Events"
+    files:
+      - name: "events"
+        label: "Events Manager"
+        file: "data/events.json"
+        fields:
+          - label: "Events"
+            name: "events"
+            widget: "list"
+            summary: "{{fields.name}} — {{fields.date}}"
+            fields:
+              - label: "Date"
+                name: "date"
+                widget: "string"
+                hint: "Format: YYYY-MM-DD (e.g. 2027-06-15)"
+              - label: "Event Name"
+                name: "name"
+                widget: "string"
+              - label: "Venue"
+                name: "venue"
+                widget: "string"
+                required: false
+              - label: "City"
+                name: "city"
+                widget: "string"
+              - label: "State"
+                name: "state"
+                widget: "string"
+              - label: "Ticket URL"
+                name: "ticket_url"
+                widget: "string"
+                required: false
+                hint: "Leave blank if no tickets available"
+              - label: "Event Poster URL"
+                name: "poster_url"
+                widget: "string"
+                required: false
+                hint: "Paste the full image URL for the event poster"

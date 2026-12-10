@@ -275,16 +275,21 @@ async function loadEvents(containerId, maxItems = null) {
   const container = document.getElementById(containerId);
   if (!container) return;
 
-  if (!EVENTS_SHEET_URL) {
-    renderEvents(FALLBACK_EVENTS, containerId, maxItems);
-    return;
-  }
-
   try {
-    const res = await fetch(EVENTS_SHEET_URL);
+    const res = await fetch('/data/events.json');
     if (!res.ok) throw new Error('Fetch failed');
-    const csv = await res.text();
-    const events = parseCSV(csv);
+    const data = await res.json();
+    const events = (data.events || [])
+      .filter(e => e.date && e.name)
+      .map(e => ({
+        date:      e.date,
+        name:      e.name,
+        venue:     e.venue     || '',
+        city:      e.city      || '',
+        state:     e.state     || '',
+        ticketUrl: e.ticket_url || '',
+        posterUrl: e.poster_url || ''
+      }));
     renderEvents(events.length > 0 ? events : FALLBACK_EVENTS, containerId, maxItems);
   } catch {
     renderEvents(FALLBACK_EVENTS, containerId, maxItems);
