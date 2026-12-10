@@ -56,6 +56,96 @@ collections:
               - {label: "Coming Soon", name: "coming_soon", widget: "boolean", default: false}
               - {label: "Coming Year", name: "coming_year", widget: "string", required: false, hint: "e.g. 2028"}
 
+  - name: "standalones"
+    label: "Standalones & More"
+    files:
+      - name: "standalones_data"
+        label: "Standalones, Anthologies & More"
+        file: "data/standalones.json"
+        fields:
+          - label: "Standalone Novels"
+            name: "standalone_novels"
+            widget: "list"
+            summary: "{{fields.title}} ({{fields.year}})"
+            fields:
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Year", name: "year", widget: "string"}
+              - {label: "Genre", name: "genre", widget: "string", required: false}
+              - {label: "Featured", name: "featured", widget: "boolean", default: false, hint: "Show as the main featured novel at top of page"}
+              - {label: "Cover Image", name: "cover_url", widget: "image", required: false}
+              - {label: "Blurb", name: "blurb", widget: "text"}
+              - {label: "Extended Blurb", name: "blurb_extended", widget: "text", required: false}
+              - {label: "Amazon / Kindle URL", name: "amazon_url", widget: "string", required: false}
+              - {label: "Kobo URL", name: "kobo_url", widget: "string", required: false}
+              - {label: "Print URL", name: "print_url", widget: "string", required: false}
+          - label: "Golden Sceptre Series"
+            name: "golden_sceptre"
+            widget: "list"
+            summary: "Book {{fields.number}} — {{fields.title}}"
+            fields:
+              - {label: "Book Number", name: "number", widget: "string"}
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Year", name: "year", widget: "string"}
+              - {label: "Cover Image", name: "cover_url", widget: "image", required: false}
+              - {label: "Blurb", name: "blurb", widget: "text"}
+              - {label: "Out of Print", name: "out_of_print", widget: "boolean", default: true}
+          - label: "Anthology Contributions"
+            name: "anthologies"
+            widget: "list"
+            summary: "\"{{fields.story_title}}\" in {{fields.anthology_title}} ({{fields.year}})"
+            fields:
+              - {label: "Year", name: "year", widget: "string"}
+              - {label: "Anthology Title", name: "anthology_title", widget: "string"}
+              - {label: "Story Title", name: "story_title", widget: "string"}
+              - {label: "Cover Image", name: "cover_url", widget: "image", required: false}
+              - {label: "Blurb", name: "blurb", widget: "text"}
+              - {label: "Amazon / Kindle URL", name: "amazon_url", widget: "string", required: false}
+              - {label: "Kobo URL", name: "kobo_url", widget: "string", required: false}
+              - {label: "Print URL", name: "print_url", widget: "string", required: false}
+              - {label: "Out of Print", name: "out_of_print", widget: "boolean", default: false}
+          - label: "Out-of-Print Standalone Novels"
+            name: "out_of_print_standalones"
+            widget: "list"
+            summary: "{{fields.title}} ({{fields.year}})"
+            fields:
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Year", name: "year", widget: "string"}
+              - {label: "Publisher", name: "publisher", widget: "string", required: false}
+              - {label: "Cover Image", name: "cover_url", widget: "image", required: false}
+              - {label: "Blurb", name: "blurb", widget: "text"}
+
+  - name: "new_series"
+    label: "New Series"
+    folder: "data/series"
+    create: true
+    slug: "{{fields.series_id}}"
+    identifier_field: "series_title"
+    summary: "{{fields.series_title}}"
+    extension: "json"
+    format: "json"
+    fields:
+      - {label: "Series Title", name: "series_title", widget: "string"}
+      - {label: "Series ID", name: "series_id", widget: "string", hint: "URL-friendly ID with hyphens only — e.g. my-new-series (this becomes the filename)"}
+      - {label: "Genre", name: "genre", widget: "string", required: false}
+      - {label: "Description", name: "description", widget: "text", required: false}
+      - label: "Books"
+        name: "books"
+        widget: "list"
+        summary: "Book {{fields.number}} — {{fields.title}}"
+        fields:
+          - {label: "Book Number", name: "number", widget: "string", hint: "e.g. 1, 2, 4.5"}
+          - {label: "Title", name: "title", widget: "string"}
+          - {label: "Year", name: "year", widget: "string"}
+          - {label: "Year Label", name: "year_label", widget: "string", required: false, hint: "Override — e.g. '2026 · Latest'. Leave blank to use Year."}
+          - {label: "Blurb", name: "blurb", widget: "text"}
+          - {label: "Cover Image", name: "cover_url", widget: "image", required: false}
+          - {label: "Amazon / Kindle URL", name: "amazon_url", widget: "string", required: false}
+          - {label: "Kobo URL", name: "kobo_url", widget: "string", required: false}
+          - {label: "Print URL", name: "print_url", widget: "string", required: false}
+          - {label: "Badge Color", name: "badge", widget: "select", options: ["dark", "gold", "wine"], default: "dark"}
+          - {label: "Coming Soon", name: "coming_soon", widget: "boolean", default: false}
+          - {label: "Coming Year", name: "coming_year", widget: "string", required: false, hint: "e.g. 2028"}
+
   - name: "events"
     label: "Events"
     files:

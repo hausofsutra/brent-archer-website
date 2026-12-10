@@ -361,6 +361,134 @@ async function loadBooks(containerId, dataFile) {
 }
 
 /* =====================
+   STANDALONES LOADER
+   ===================== */
+function renderStandalonesFeatured(novel) {
+  const links = [];
+  if (novel.amazon_url) links.push(`<a href="${novel.amazon_url}" class="btn btn-primary" target="_blank" rel="noopener">Kindle</a>`);
+  if (novel.kobo_url)   links.push(`<a href="${novel.kobo_url}"   class="btn btn-outline" target="_blank" rel="noopener">Kobo</a>`);
+  if (novel.print_url)  links.push(`<a href="${novel.print_url}"  class="btn btn-ghost"   target="_blank" rel="noopener">Print</a>`);
+  const extBlurb = novel.blurb_extended
+    ? `<p>${novel.blurb_extended.replace(novel.title, `<em>${novel.title}</em>`)}</p>`
+    : '';
+  const genre = novel.genre ? `${novel.genre} &nbsp;&middot;&nbsp; ` : '';
+  return `
+    <div class="new-release">
+      <div class="new-release-cover">
+        <div class="book-cover">
+          <img src="${novel.cover_url}" alt="${novel.title} by Brent Archer" loading="lazy">
+        </div>
+      </div>
+      <div class="new-release-body">
+        <span class="label">Standalone Novel</span>
+        <div class="divider"></div>
+        <h2>${novel.title}</h2>
+        <p class="book-series-tag">${genre}${novel.year}</p>
+        <p>${novel.blurb}</p>
+        ${extBlurb}
+        <div class="new-release-links">${links.join('')}</div>
+      </div>
+    </div>`;
+}
+
+function renderGoldenSceptreCard(book) {
+  const oop = book.out_of_print
+    ? '<p style="color:var(--color-text-muted); font-style:italic; font-size:.85rem; margin-top:.5rem;">Out of print</p>'
+    : '';
+  return `
+    <article class="book-card">
+      <div class="book-cover">
+        <img src="${book.cover_url}" alt="${book.title} by Brent Archer" loading="lazy">
+        <div class="book-number"><span class="badge badge-dark">Book ${book.number}</span></div>
+      </div>
+      <div class="book-meta">
+        <p class="book-series-tag">The Golden Sceptre &nbsp;&middot;&nbsp; ${book.year}</p>
+        <h3 class="book-title">${book.title}</h3>
+        <p class="book-blurb">${book.blurb}</p>
+        ${oop}
+      </div>
+    </article>`;
+}
+
+function renderAnthologyCard(entry) {
+  const year = parseInt(entry.year);
+  const badge = year >= 2024 ? 'gold' : 'dark';
+  const hasRetail = entry.kobo_url || entry.print_url;
+  const links = [];
+  if (entry.amazon_url) {
+    const label = hasRetail ? 'Kindle' : 'Amazon';
+    const cls   = hasRetail ? 'btn-primary' : 'btn-ghost';
+    links.push(`<a href="${entry.amazon_url}" class="btn btn-sm ${cls}" target="_blank" rel="noopener">${label}</a>`);
+  }
+  if (entry.kobo_url)  links.push(`<a href="${entry.kobo_url}"  class="btn btn-sm btn-outline" target="_blank" rel="noopener">Kobo</a>`);
+  if (entry.print_url) links.push(`<a href="${entry.print_url}" class="btn btn-sm btn-ghost"   target="_blank" rel="noopener">Print</a>`);
+  const oop = entry.out_of_print
+    ? '<p style="color:var(--color-text-muted); font-style:italic; font-size:.85rem; margin-top:.5rem;">Out of print</p>'
+    : '';
+  return `
+    <article class="book-card">
+      <div class="book-cover">
+        <img src="${entry.cover_url}" alt="${entry.anthology_title} cover" loading="lazy">
+        <div class="book-number"><span class="badge badge-${badge}">${entry.year}</span></div>
+      </div>
+      <div class="book-meta">
+        <p class="book-series-tag">${entry.anthology_title}</p>
+        <h3 class="book-title">"${entry.story_title}"</h3>
+        <p class="book-blurb">${entry.blurb}</p>
+        ${oop}
+        ${links.length ? `<div class="buy-links">${links.join('')}</div>` : ''}
+      </div>
+    </article>`;
+}
+
+function renderOutOfPrintCard(book) {
+  return `
+    <article class="book-card">
+      <div class="book-cover">
+        <img src="${book.cover_url}" alt="${book.title} by Brent Archer" loading="lazy">
+      </div>
+      <div class="book-meta">
+        <p class="book-series-tag">${book.publisher || ''} &nbsp;&middot;&nbsp; ${book.year}</p>
+        <h3 class="book-title">${book.title}</h3>
+        <p class="book-blurb">${book.blurb}</p>
+        <p style="color:var(--color-text-muted); font-style:italic; font-size:.85rem; margin-top:.5rem;">Out of print</p>
+      </div>
+    </article>`;
+}
+
+async function loadStandalones() {
+  try {
+    const res = await fetch('/data/standalones.json');
+    if (!res.ok) throw new Error('Failed');
+    const data = await res.json();
+
+    const featuredEl = document.getElementById('standalone-featured');
+    if (featuredEl && data.standalone_novels) {
+      const featured = data.standalone_novels.find(n => n.featured) || data.standalone_novels[0];
+      if (featured) featuredEl.innerHTML = renderStandalonesFeatured(featured);
+    }
+
+    const gsGrid = document.getElementById('golden-sceptre-grid');
+    if (gsGrid && data.golden_sceptre) {
+      gsGrid.innerHTML = data.golden_sceptre.map(renderGoldenSceptreCard).join('');
+    }
+
+    const anthGrid = document.getElementById('anthology-grid');
+    if (anthGrid && data.anthologies) {
+      const sorted = [...data.anthologies].sort((a, b) => parseInt(b.year) - parseInt(a.year));
+      anthGrid.innerHTML = sorted.map(renderAnthologyCard).join('');
+    }
+
+    const oopGrid = document.getElementById('out-of-print-grid');
+    if (oopGrid && data.out_of_print_standalones) {
+      oopGrid.innerHTML = data.out_of_print_standalones.map(renderOutOfPrintCard).join('');
+    }
+  } catch (e) {
+    console.error('Failed to load standalones:', e);
+  }
+}
+
+/* =====================
    INIT
    ===================== */
 document.addEventListener('DOMContentLoaded', () => {
@@ -376,9 +504,14 @@ document.addEventListener('DOMContentLoaded', () => {
     loadEvents('events-preview', 3);
   }
 
-  // Load books dynamically
+  // Load books dynamically (Rain City Tales, Black Rock Cult)
   const booksGrid = document.getElementById('books-grid');
   if (booksGrid) {
     loadBooks('books-grid', booksGrid.dataset.source);
+  }
+
+  // Load standalones page
+  if (document.getElementById('standalone-featured') || document.getElementById('golden-sceptre-grid')) {
+    loadStandalones();
   }
 });

@@ -306,8 +306,6 @@ p { max-width: 68ch; }
   width: auto;
   object-fit: contain;
   filter: invert(1);
-  /* Invert for dark background if logo has dark text on white bg */
-  filter: brightness(0) invert(1);
 }
 
 .nav-logo-text {
@@ -1017,12 +1015,9 @@ p { max-width: 68ch; }
 .social-strip {
   text-align: center;
   padding-block: var(--sp-2xl);
-  background:
-    radial-gradient(ellipse at 50% 50%, rgba(13, 148, 136, 0.08) 0%, transparent 68%),
-    linear-gradient(rgba(15, 118, 110, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 118, 110, 0.035) 1px, transparent 1px),
-    var(--color-bg-raised);
-  background-size: 100% 100%, 56px 56px, 56px 56px, 100% 100%;
+  background-color: var(--color-bg-raised);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m' color-interpolation-filters='linearRGB'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.006 0.003' numOctaves='6' seed='21' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.28 0 0 0 0 0.48 0 0 0 0 0.68 0 0 0 0.13 0'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23m)'/%3E%3C/svg%3E");
+  background-size: 900px 900px;
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
 }
@@ -1259,7 +1254,6 @@ p { max-width: 68ch; }
   width: auto;
   object-fit: contain;
   filter: invert(1);
-  filter: brightness(0) invert(1);
   margin-bottom: var(--sp-sm);
 }
 
