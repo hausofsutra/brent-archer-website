@@ -178,9 +178,10 @@
             <a href="https://www.facebook.com/brent.archerauthor" class="btn btn-outline" target="_blank" rel="noopener">Message on Facebook</a>
           </div>
 
-          <form name="contact" method="POST" action="/thank-you.html" data-netlify="true" netlify-honeypot="bot-field" style="text-align:left; display:flex; flex-direction:column; gap:var(--sp-sm);">
-            <input type="hidden" name="form-name" value="contact">
-            <p style="display:none"><label>Don't fill this out: <input name="bot-field"></label></p>
+          <form method="POST" action="https://formspree.io/f/REPLACE_WITH_YOUR_ID" style="text-align:left; display:flex; flex-direction:column; gap:var(--sp-sm);">
+            <input type="hidden" name="_next" value="https://brentarcher.net/thank-you.html">
+            <input type="hidden" name="_subject" value="New message from brentarcher.net">
+            <p style="display:none"><label>Don't fill this out: <input name="_gotcha"></label></p>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-sm);">
               <div>
                 <label for="name" style="font-size:.8rem; color:var(--color-text-muted); display:block; margin-bottom:.4em; letter-spacing:.05em; text-transform:uppercase;">Name</label>
@@ -213,7 +214,6 @@
                 style="width:100%; padding:.65em 1em; background:var(--color-bg-raised); border:1px solid var(--color-border); border-radius:var(--radius); color:var(--color-text); font:inherit; font-size:.9rem; resize:vertical; min-height:120px; transition:border-color var(--ease);"
                 onfocus="this.style.borderColor='var(--color-gold)'" onblur="this.style.borderColor='var(--color-border)'"></textarea>
             </div>
-            <div data-netlify-recaptcha="true"></div>
             <div style="text-align:right; margin-top:var(--sp-xs);">
               <button type="submit" class="btn btn-primary">Send Message</button>
             </div>
