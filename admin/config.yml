@@ -6,6 +6,56 @@ media_folder: images/uploads
 public_folder: /images/uploads
 
 collections:
+  - name: "rain_city_tales"
+    label: "Rain City Tales — Books"
+    files:
+      - name: "rain_city_tales"
+        label: "Rain City Tales Book Covers & Info"
+        file: "data/rain-city-tales.json"
+        fields:
+          - label: "Books"
+            name: "books"
+            widget: "list"
+            summary: "Book {{fields.number}} — {{fields.title}}"
+            fields:
+              - {label: "Book Number", name: "number", widget: "string", hint: "e.g. 1, 2, 4.5"}
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Year", name: "year", widget: "string"}
+              - {label: "Year Label", name: "year_label", widget: "string", required: false, hint: "Override display — e.g. '2024 · Latest' or '2021 · Novella'. Leave blank to use Year."}
+              - {label: "Blurb", name: "blurb", widget: "text"}
+              - {label: "Cover Image", name: "cover_url", widget: "image", required: false, hint: "Upload a new cover or paste an image URL"}
+              - {label: "Amazon / Kindle URL", name: "amazon_url", widget: "string", required: false}
+              - {label: "Kobo URL", name: "kobo_url", widget: "string", required: false}
+              - {label: "Print URL", name: "print_url", widget: "string", required: false}
+              - {label: "Badge Color", name: "badge", widget: "select", options: ["dark", "gold", "wine"], default: "dark"}
+              - {label: "Coming Soon", name: "coming_soon", widget: "boolean", default: false}
+              - {label: "Coming Year", name: "coming_year", widget: "string", required: false, hint: "e.g. 2027"}
+
+  - name: "black_rock_cult"
+    label: "Black Rock Cult — Books"
+    files:
+      - name: "black_rock_cult"
+        label: "Black Rock Cult Book Covers & Info"
+        file: "data/black-rock-cult.json"
+        fields:
+          - label: "Books"
+            name: "books"
+            widget: "list"
+            summary: "Book {{fields.number}} — {{fields.title}}"
+            fields:
+              - {label: "Book Number", name: "number", widget: "string"}
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Year", name: "year", widget: "string"}
+              - {label: "Year Label", name: "year_label", widget: "string", required: false, hint: "Override display — e.g. '2026 · Latest'. Leave blank to use Year."}
+              - {label: "Blurb", name: "blurb", widget: "text"}
+              - {label: "Cover Image", name: "cover_url", widget: "image", required: false, hint: "Upload a new cover or paste an image URL"}
+              - {label: "Amazon / Kindle URL", name: "amazon_url", widget: "string", required: false}
+              - {label: "Kobo URL", name: "kobo_url", widget: "string", required: false}
+              - {label: "Print URL", name: "print_url", widget: "string", required: false}
+              - {label: "Badge Color", name: "badge", widget: "select", options: ["dark", "gold", "wine"], default: "dark"}
+              - {label: "Coming Soon", name: "coming_soon", widget: "boolean", default: false}
+              - {label: "Coming Year", name: "coming_year", widget: "string", required: false, hint: "e.g. 2028"}
+
   - name: "events"
     label: "Events"
     files:

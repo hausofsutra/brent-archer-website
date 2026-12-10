@@ -297,6 +297,70 @@ async function loadEvents(containerId, maxItems = null) {
 }
 
 /* =====================
+   BOOKS LOADER
+   ===================== */
+function renderBookCard(book) {
+  if (book.coming_soon) {
+    return `
+      <article class="book-card">
+        <div class="book-cover">
+          <div class="book-cover-placeholder">
+            <div class="cover-line"></div>
+            <p class="cover-title">${book.title}</p>
+            <div class="cover-line"></div>
+          </div>
+          <div class="book-number"><span class="badge badge-${book.badge}">Book ${book.number}</span></div>
+          <div class="book-coming-soon">
+            <span class="badge badge-gold">Coming ${book.coming_year}</span>
+          </div>
+        </div>
+        <div class="book-meta">
+          <p class="book-year">${book.year}</p>
+          <h3 class="book-title">${book.title}</h3>
+          <p class="book-blurb">${book.blurb}</p>
+          <div class="buy-links">
+            <span class="badge badge-dark" style="font-size:.78rem;padding:.4em .9em">Coming Soon</span>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  const links = [];
+  if (book.amazon_url) links.push(`<a href="${book.amazon_url}" class="btn btn-sm btn-primary" target="_blank" rel="noopener">Kindle</a>`);
+  if (book.kobo_url)   links.push(`<a href="${book.kobo_url}"   class="btn btn-sm btn-outline" target="_blank" rel="noopener">Kobo</a>`);
+  if (book.print_url)  links.push(`<a href="${book.print_url}"  class="btn btn-sm btn-ghost"   target="_blank" rel="noopener">Print</a>`);
+
+  const yearLabel = book.year_label || book.year;
+
+  return `
+    <article class="book-card">
+      <div class="book-cover">
+        <img src="${book.cover_url}" alt="${book.title} cover" loading="lazy">
+        <div class="book-number"><span class="badge badge-${book.badge}">Book ${book.number}</span></div>
+      </div>
+      <div class="book-meta">
+        <p class="book-year">${yearLabel}</p>
+        <h3 class="book-title">${book.title}</h3>
+        <p class="book-blurb">${book.blurb}</p>
+        <div class="buy-links">${links.join('')}</div>
+      </div>
+    </article>`;
+}
+
+async function loadBooks(containerId, dataFile) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  try {
+    const res = await fetch(dataFile);
+    if (!res.ok) throw new Error('Failed');
+    const data = await res.json();
+    container.innerHTML = data.books.map(renderBookCard).join('');
+  } catch (e) {
+    console.error('Failed to load books:', e);
+  }
+}
+
+/* =====================
    INIT
    ===================== */
 document.addEventListener('DOMContentLoaded', () => {
@@ -310,5 +374,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // Load events preview on home page (3 upcoming)
   if (document.getElementById('events-preview')) {
     loadEvents('events-preview', 3);
+  }
+
+  // Load books dynamically
+  const booksGrid = document.getElementById('books-grid');
+  if (booksGrid) {
+    loadBooks('books-grid', booksGrid.dataset.source);
   }
 });

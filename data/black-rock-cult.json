@@ -1,0 +1,46 @@
+{
+  "books": [
+    {
+      "number": "1",
+      "badge": "dark",
+      "year": "2022",
+      "year_label": "",
+      "title": "Rediscovering Todd",
+      "blurb": "Danny returns to his hometown and finds himself face to face with Todd — his childhood crush — just as mysterious and troubling circumstances begin to close in around them both. Reconnecting means risking everything.",
+      "cover_url": "https://brentarcher.net/wp-content/uploads/2022/10/Rediscovering-Todd-Large-scaled.jpg",
+      "amazon_url": "https://www.amazon.com/Rediscovering-Todd-Black-Rock-Cult-ebook/dp/B0BHXRH55Q",
+      "kobo_url": "https://www.kobo.com/us/en/ebook/rediscovering-todd",
+      "print_url": "https://www.amazon.com/Rediscovering-Todd-Brent-Archer/dp/B0BK4FC82T",
+      "coming_soon": false,
+      "coming_year": ""
+    },
+    {
+      "number": "2",
+      "badge": "gold",
+      "year": "2026",
+      "year_label": "2026 · Latest",
+      "title": "Hiding Hayden",
+      "blurb": "Investigative reporter Hayden has one mission: rescue a young captive before it's too late. Deputy Cutter is tasked with keeping Hayden alive at a remote safehouse. As danger closes in, something unexpected starts to build between the two men.",
+      "cover_url": "https://brentarcher.net/wp-content/uploads/2026/11/Hiding-Hayden-Large-scaled.jpg",
+      "amazon_url": "https://www.amazon.com/dp/B0HPQPHNHQ",
+      "kobo_url": "https://www.kobo.com/us/en/ebook/hiding-hayden",
+      "print_url": "https://www.amazon.com/Hiding-Hayden-Black-Rock-Cult/dp/B0HQ1QLYQV",
+      "coming_soon": false,
+      "coming_year": ""
+    },
+    {
+      "number": "3",
+      "badge": "wine",
+      "year": "2028",
+      "year_label": "",
+      "title": "Dragging Marshall",
+      "blurb": "The Le Rocheux saga continues. Details coming soon — follow Brent on social media for announcements.",
+      "cover_url": "",
+      "amazon_url": "",
+      "kobo_url": "",
+      "print_url": "",
+      "coming_soon": true,
+      "coming_year": "2028"
+    }
+  ]
+}

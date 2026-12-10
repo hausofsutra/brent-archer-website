@@ -86,67 +86,8 @@
           <h2>Black Rock Cult Books</h2>
         </div>
 
-        <div class="books-grid books-grid--featured">
-
-          <!-- Book 1 -->
-          <article class="book-card" aria-label="Rediscovering Todd, Black Rock Cult Book 1">
-            <div class="book-cover">
-              <img src="https://brentarcher.net/wp-content/uploads/2022/10/Rediscovering-Todd-Large-scaled.jpg" alt="Rediscovering Todd cover" loading="lazy">
-              <div class="book-number"><span class="badge badge-dark">Book 1</span></div>
-            </div>
-            <div class="book-meta">
-              <p class="book-year">2022</p>
-              <h3 class="book-title">Rediscovering Todd</h3>
-              <p class="book-blurb">Danny returns to his hometown and finds himself face to face with Todd — his childhood crush — just as mysterious and troubling circumstances begin to close in around them both. Reconnecting means risking everything.</p>
-              <div class="buy-links">
-                <a href="https://www.amazon.com/Rediscovering-Todd-Black-Rock-Cult-ebook/dp/B0BHXRH55Q" class="btn btn-sm btn-primary" target="_blank" rel="noopener">Kindle</a>
-                <a href="https://www.kobo.com/us/en/ebook/rediscovering-todd" class="btn btn-sm btn-outline" target="_blank" rel="noopener">Kobo</a>
-                <a href="https://www.amazon.com/Rediscovering-Todd-Brent-Archer/dp/B0BK4FC82T" class="btn btn-sm btn-ghost" target="_blank" rel="noopener">Print</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Book 2 -->
-          <article class="book-card" aria-label="Hiding Hayden, Black Rock Cult Book 2">
-            <div class="book-cover">
-              <img src="https://brentarcher.net/wp-content/uploads/2026/11/Hiding-Hayden-Large-scaled.jpg" alt="Hiding Hayden cover" loading="lazy">
-              <div class="book-number"><span class="badge badge-gold">Book 2</span></div>
-            </div>
-            <div class="book-meta">
-              <p class="book-year">2026 &nbsp;&middot;&nbsp; Latest</p>
-              <h3 class="book-title">Hiding Hayden</h3>
-              <p class="book-blurb">Investigative reporter Hayden has one mission: rescue a young captive before it's too late. Deputy Cutter is tasked with keeping Hayden alive at a remote safehouse. As danger closes in, something unexpected starts to build between the two men.</p>
-              <div class="buy-links">
-                <a href="https://www.amazon.com/dp/B0HPQPHNHQ" class="btn btn-sm btn-primary" target="_blank" rel="noopener">Kindle</a>
-                <a href="https://www.kobo.com/us/en/ebook/hiding-hayden" class="btn btn-sm btn-outline" target="_blank" rel="noopener">Kobo</a>
-                <a href="https://www.amazon.com/Hiding-Hayden-Black-Rock-Cult/dp/B0HQ1QLYQV" class="btn btn-sm btn-ghost" target="_blank" rel="noopener">Print</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Book 3 — Coming Soon -->
-          <article class="book-card" aria-label="Dragging Marshall, Black Rock Cult Book 3 — Coming Soon">
-            <div class="book-cover">
-              <div class="book-cover-placeholder">
-                <div class="cover-line"></div>
-                <p class="cover-title">Dragging Marshall</p>
-                <div class="cover-line"></div>
-              </div>
-              <div class="book-number"><span class="badge badge-wine">Book 3</span></div>
-              <div class="book-coming-soon">
-                <span class="badge badge-gold">Coming 2028</span>
-              </div>
-            </div>
-            <div class="book-meta">
-              <p class="book-year">2028</p>
-              <h3 class="book-title">Dragging Marshall</h3>
-              <p class="book-blurb">The Le Rocheux saga continues. Details coming soon — follow Brent on social media for announcements.</p>
-              <div class="buy-links">
-                <span class="badge badge-dark" style="font-size:.78rem;padding:.4em .9em">Coming Soon</span>
-              </div>
-            </div>
-          </article>
-
+        <div class="books-grid books-grid--featured" id="books-grid" data-source="/data/black-rock-cult.json">
+          <!-- Books loaded dynamically from data/black-rock-cult.json -->
         </div>
       </div>
     </section>
