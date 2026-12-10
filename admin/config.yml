@@ -2,7 +2,7 @@ backend:
   name: github
   repo: hausofsutra/brent-archer-website
   branch: main
-  base_url: https://REPLACE_WITH_YOUR_WORKER.workers.dev
+  base_url: https://empty-band-b230.brent-53e.workers.dev
 
 media_folder: images/uploads
 public_folder: /images/uploads
