@@ -567,11 +567,11 @@ function bookFormHTML(sec, b, i) {
       <div class="fg"><label>Amazon / Kindle URL</label><input type="url" value="${x(b.amazon_url)}" oninput="bk_set('${sec}',${i},'amazon_url',this.value);dirty_set('${sec}')"></div>
       <div class="fg"><label>Kobo URL</label><input type="url" value="${x(b.kobo_url)}" oninput="bk_set('${sec}',${i},'kobo_url',this.value);dirty_set('${sec}')"></div>
       <div class="fg"><label>Print URL</label><input type="url" value="${x(b.print_url)}" oninput="bk_set('${sec}',${i},'print_url',this.value);dirty_set('${sec}')"></div>
-      <div class="fg"><label>Badge</label>
+      <div class="fg"><label>Book Status <small style="color:#64748b">(shown as a badge on the book card)</small></label>
         <select onchange="bk_set('${sec}',${i},'badge',this.value);dirty_set('${sec}')">
-          <option value="dark" ${b.badge==='dark'?'selected':''}>Dark — Default</option>
-          <option value="gold" ${b.badge==='gold'?'selected':''}>Gold — Latest</option>
-          <option value="wine" ${b.badge==='wine'?'selected':''}>Wine — Coming Soon</option>
+          <option value="dark" ${b.badge==='dark'?'selected':''}>No badge</option>
+          <option value="gold" ${b.badge==='gold'?'selected':''}>New Release</option>
+          <option value="wine" ${b.badge==='wine'?'selected':''}>Coming Soon</option>
         </select>
       </div>
       <div class="fg span2">
