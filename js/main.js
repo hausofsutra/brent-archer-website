@@ -309,7 +309,7 @@ function renderBookCard(book) {
             <p class="cover-title">${book.title}</p>
             <div class="cover-line"></div>
           </div>
-          <div class="book-number"><span class="badge badge-${book.badge}">Book ${book.number}</span></div>
+          <div class="book-number"><span class="badge badge-dark">Book ${book.number}</span></div>
           <div class="book-coming-soon">
             <span class="badge badge-gold">Coming ${book.coming_year}</span>
           </div>
@@ -340,7 +340,7 @@ function renderBookCard(book) {
     <article class="book-card">
       <div class="book-cover">
         <img src="${book.cover_url}" alt="${book.title} cover" loading="lazy">
-        <div class="book-number"><span class="badge badge-${book.badge}">Book ${book.number}</span></div>
+        <div class="book-number"><span class="badge badge-dark">Book ${book.number}</span></div>
         ${newReleaseBadge}
       </div>
       <div class="book-meta">

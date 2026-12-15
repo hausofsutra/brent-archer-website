@@ -104,27 +104,27 @@
               <h4>Quick Facts</h4>
               <div class="fact-item">
                 <span class="fact-label">Based In</span>
-                <span class="fact-value">Pacific Northwest, USA</span>
+                <span class="fact-value" id="qf-based-in">Pacific Northwest, USA</span>
               </div>
               <div class="fact-item">
                 <span class="fact-label">Genre</span>
-                <span class="fact-value">Gay Contemporary Romance</span>
+                <span class="fact-value" id="qf-genre">Gay Contemporary Romance</span>
               </div>
               <div class="fact-item">
                 <span class="fact-label">First Published</span>
-                <span class="fact-value">2012</span>
+                <span class="fact-value" id="qf-first-published">2012</span>
               </div>
               <div class="fact-item">
                 <span class="fact-label">Day Job</span>
-                <span class="fact-value">Wine Shop (research, obviously)</span>
+                <span class="fact-value" id="qf-day-job">Wine Shop (research, obviously)</span>
               </div>
               <div class="fact-item">
                 <span class="fact-label">Education</span>
-                <span class="fact-value">BA, University of Washington</span>
+                <span class="fact-value" id="qf-education">BA, University of Washington</span>
               </div>
               <div class="fact-item">
                 <span class="fact-label">Books Published</span>
-                <span class="fact-value">12+ novels &amp; stories</span>
+                <span class="fact-value" id="qf-books-published">12+ novels &amp; stories</span>
               </div>
             </div>
           </aside>
@@ -160,7 +160,7 @@
             <div class="divider" style="margin-top:var(--sp-xl)"></div>
             <h3 style="margin-bottom:var(--sp-md)">Press &amp; Features</h3>
 
-            <div class="press-list">
+            <div class="press-list" id="press-list">
               <div class="press-item">
                 <strong>Stonewall News</strong>
                 Featured author coverage of Brent Archer's work and #ownvoices perspective in gay romance fiction.
@@ -258,6 +258,12 @@
       if(d.bio_paragraphs&&d.bio_paragraphs.length){
         el=document.getElementById('about-bio-paras');
         if(el)el.innerHTML=d.bio_paragraphs.map(function(p){return'<p>'+p+'</p>';}).join('');
+      }
+      var qfMap={'quick_fact_based_in':'qf-based-in','quick_fact_genre':'qf-genre','quick_fact_first_published':'qf-first-published','quick_fact_day_job':'qf-day-job','quick_fact_education':'qf-education','quick_fact_books_published':'qf-books-published'};
+      Object.keys(qfMap).forEach(function(k){if(d[k]){el=document.getElementById(qfMap[k]);if(el)el.textContent=d[k];}});
+      if(d.press_items&&d.press_items.length){
+        el=document.getElementById('press-list');
+        if(el)el.innerHTML=d.press_items.map(function(p){return'<div class="press-item"><strong>'+p.name+'</strong> '+p.desc+'</div>';}).join('');
       }
     }).catch(function(){});
   </script>

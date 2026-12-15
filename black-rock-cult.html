@@ -66,13 +66,13 @@
           <span class="label">Gay Romantic Suspense &nbsp;&middot;&nbsp; Le Rocheux, Wisconsin</span>
           <h1 style="margin-top:.5rem">Black Rock Cult</h1>
           <div class="divider"></div>
-          <p class="lead">In the small Wisconsin town of Le Rocheux, dangerous secrets lie buried — and love blooms in the most perilous places.</p>
-          <p style="color:var(--color-text-muted); margin-top:1rem; max-width:60ch;">
+          <p class="lead" id="brc-hero-lead">In the small Wisconsin town of Le Rocheux, dangerous secrets lie buried — and love blooms in the most perilous places.</p>
+          <p id="brc-hero-body" style="color:var(--color-text-muted); margin-top:1rem; max-width:60ch;">
             The Black Rock Cult series blends romantic suspense with deep emotional stakes. These are men who find each other at the worst possible moments — and choose each other anyway.
           </p>
           <div style="margin-top:var(--sp-lg); display:flex; gap:var(--sp-sm); flex-wrap:wrap;">
-            <a href="https://www.amazon.com/s?k=black+rock+cult+brent+archer" class="btn btn-primary" target="_blank" rel="noopener">Shop on Amazon</a>
-            <a href="https://www.kobo.com/us/en/search?query=black+rock+cult+brent+archer" class="btn btn-outline" target="_blank" rel="noopener">Shop on Kobo</a>
+            <a id="brc-amazon-link" href="https://www.amazon.com/s?k=black+rock+cult+brent+archer" class="btn btn-primary" target="_blank" rel="noopener">Shop on Amazon</a>
+            <a id="brc-kobo-link" href="https://www.kobo.com/us/en/search?query=black+rock+cult+brent+archer" class="btn btn-outline" target="_blank" rel="noopener">Shop on Kobo</a>
           </div>
         </div>
       </div>
@@ -147,6 +147,15 @@
   </footer>
 
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    fetch('/data/site-content.json').then(function(r){return r.json();}).then(function(d){
+      var el;
+      if(d.brc_hero_lead){el=document.getElementById('brc-hero-lead');if(el)el.textContent=d.brc_hero_lead;}
+      if(d.brc_hero_body){el=document.getElementById('brc-hero-body');if(el)el.textContent=d.brc_hero_body;}
+      if(d.brc_amazon_url){el=document.getElementById('brc-amazon-link');if(el)el.href=d.brc_amazon_url;}
+      if(d.brc_kobo_url){el=document.getElementById('brc-kobo-link');if(el)el.href=d.brc_kobo_url;}
+    }).catch(function(){});
+  </script>
   <script src="js/main.js"></script>
 </body>
 </html>

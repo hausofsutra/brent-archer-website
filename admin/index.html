@@ -285,6 +285,80 @@ select option{background:#182030}
         </div>
       </div>
 
+      <div class="subsection">
+        <div class="subsection-label">Homepage — Hero &amp; About Teaser Text</div>
+        <div class="card">
+          <div class="card-body open">
+            <div class="fg"><label>Hero Eyebrow <small style="color:#64748b">(small label above main headline)</small></label><input type="text" id="pages-hero-eyebrow" oninput="pages_set('home_hero_eyebrow',this.value);dirty_set('pages')"></div>
+            <div class="fg"><label>Hero Headline</label><input type="text" id="pages-hero-title" oninput="pages_set('home_hero_title',this.value);dirty_set('pages')"></div>
+            <div class="fg"><label>Hero Description</label><textarea id="pages-hero-desc" rows="3" oninput="pages_set('home_hero_desc',this.value);dirty_set('pages')"></textarea></div>
+            <div class="fg"><label>About Teaser — Paragraph 1</label><textarea id="pages-teaser-p1" rows="3" oninput="pages_set('home_teaser_para1',this.value);dirty_set('pages')"></textarea></div>
+            <div class="fg"><label>About Teaser — Paragraph 2</label><textarea id="pages-teaser-p2" rows="2" oninput="pages_set('home_teaser_para2',this.value);dirty_set('pages')"></textarea></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-label">About Page — Quick Facts</div>
+        <div class="card">
+          <div class="card-body open">
+            <div class="grid2">
+              <div class="fg"><label>Based In</label><input type="text" id="pages-qf-based-in" oninput="pages_set('quick_fact_based_in',this.value);dirty_set('pages')"></div>
+              <div class="fg"><label>Genre</label><input type="text" id="pages-qf-genre" oninput="pages_set('quick_fact_genre',this.value);dirty_set('pages')"></div>
+              <div class="fg"><label>First Published</label><input type="text" id="pages-qf-first-pub" oninput="pages_set('quick_fact_first_published',this.value);dirty_set('pages')"></div>
+              <div class="fg"><label>Day Job</label><input type="text" id="pages-qf-day-job" oninput="pages_set('quick_fact_day_job',this.value);dirty_set('pages')"></div>
+              <div class="fg"><label>Education</label><input type="text" id="pages-qf-education" oninput="pages_set('quick_fact_education',this.value);dirty_set('pages')"></div>
+              <div class="fg"><label>Books Published</label><input type="text" id="pages-qf-books" oninput="pages_set('quick_fact_books_published',this.value);dirty_set('pages')"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-label">
+          About Page — Press &amp; Features
+          <button class="btn btn-sm btn-add" onclick="newPressItem()">+ Add Item</button>
+        </div>
+        <div id="press-items-list"></div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-label">Rain City Tales Page — Intro Text &amp; Shop Links</div>
+        <div class="card">
+          <div class="card-body open">
+            <div class="fg"><label>Lead Sentence</label><textarea id="pages-rct-lead" rows="2" oninput="pages_set('rct_hero_lead',this.value);dirty_set('pages')"></textarea></div>
+            <div class="fg"><label>Body Paragraph</label><textarea id="pages-rct-body" rows="3" oninput="pages_set('rct_hero_body',this.value);dirty_set('pages')"></textarea></div>
+            <div class="grid2">
+              <div class="fg"><label>Shop All — Amazon URL</label><input type="url" id="pages-rct-amazon" oninput="pages_set('rct_amazon_url',this.value);dirty_set('pages')"></div>
+              <div class="fg"><label>Shop All — Kobo URL</label><input type="url" id="pages-rct-kobo" oninput="pages_set('rct_kobo_url',this.value);dirty_set('pages')"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-label">Black Rock Cult Page — Intro Text &amp; Shop Links</div>
+        <div class="card">
+          <div class="card-body open">
+            <div class="fg"><label>Lead Sentence</label><textarea id="pages-brc-lead" rows="2" oninput="pages_set('brc_hero_lead',this.value);dirty_set('pages')"></textarea></div>
+            <div class="fg"><label>Body Paragraph</label><textarea id="pages-brc-body" rows="3" oninput="pages_set('brc_hero_body',this.value);dirty_set('pages')"></textarea></div>
+            <div class="grid2">
+              <div class="fg"><label>Shop All — Amazon URL</label><input type="url" id="pages-brc-amazon" oninput="pages_set('brc_amazon_url',this.value);dirty_set('pages')"></div>
+              <div class="fg"><label>Shop All — Kobo URL</label><input type="url" id="pages-brc-kobo" oninput="pages_set('brc_kobo_url',this.value);dirty_set('pages')"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-label">Standalones Page — Intro Text</div>
+        <div class="card">
+          <div class="card-body open">
+            <div class="fg"><label>Lead Sentence</label><textarea id="pages-stan-lead" rows="2" oninput="pages_set('stan_hero_lead',this.value);dirty_set('pages')"></textarea></div>
+          </div>
+        </div>
+      </div>
+
     </div>
     <div class="save-bar">
       <div class="save-msg" id="msg-pages"></div>
@@ -915,7 +989,7 @@ function renderPages() {
   // Tagline
   const tl = document.getElementById('pages-tagline');
   if (tl) tl.value = d.bio_tagline || '';
-  // Bio paragraphs — join with double newline for editing
+  // Bio paragraphs
   const bio = document.getElementById('pages-bio');
   if (bio) bio.value = (d.bio_paragraphs || []).join('\n\n');
   // Featured book
@@ -927,6 +1001,58 @@ function renderPages() {
   // Series descs
   const sd = { series_rct_desc:'pages-rct-desc', series_brc_desc:'pages-brc-desc', series_stan_desc:'pages-stan-desc' };
   Object.keys(sd).forEach(k => { const el = document.getElementById(sd[k]); if (el) el.value = d[k] || ''; });
+  // Homepage text
+  const ht = { home_hero_eyebrow:'pages-hero-eyebrow', home_hero_title:'pages-hero-title', home_hero_desc:'pages-hero-desc', home_teaser_para1:'pages-teaser-p1', home_teaser_para2:'pages-teaser-p2' };
+  Object.keys(ht).forEach(k => { const el = document.getElementById(ht[k]); if (el) el.value = d[k] || ''; });
+  // Quick Facts
+  const qf = { quick_fact_based_in:'pages-qf-based-in', quick_fact_genre:'pages-qf-genre', quick_fact_first_published:'pages-qf-first-pub', quick_fact_day_job:'pages-qf-day-job', quick_fact_education:'pages-qf-education', quick_fact_books_published:'pages-qf-books' };
+  Object.keys(qf).forEach(k => { const el = document.getElementById(qf[k]); if (el) el.value = d[k] || ''; });
+  // Series page text
+  const sp = { rct_hero_lead:'pages-rct-lead', rct_hero_body:'pages-rct-body', rct_amazon_url:'pages-rct-amazon', rct_kobo_url:'pages-rct-kobo', brc_hero_lead:'pages-brc-lead', brc_hero_body:'pages-brc-body', brc_amazon_url:'pages-brc-amazon', brc_kobo_url:'pages-brc-kobo', stan_hero_lead:'pages-stan-lead' };
+  Object.keys(sp).forEach(k => { const el = document.getElementById(sp[k]); if (el) el.value = d[k] || ''; });
+  // Press items
+  renderPressItems();
+}
+
+function renderPressItems() {
+  const items = store.pages.content.press_items || [];
+  document.getElementById('press-items-list').innerHTML = items.map((item, i) => pressItemHTML(item, i)).join('');
+}
+
+function pressItemHTML(item, i) {
+  return `<div class="card" id="pic-${i}">
+    <div class="card-head" onclick="toggleCard('pib',${i})">
+      <div class="card-info">
+        <div class="card-name">${x(item.name) || 'Untitled'}</div>
+      </div>
+      <button class="btn btn-sm btn-danger" onclick="event.stopPropagation();delPressItem(${i})">Delete</button>
+      <span class="chevron" id="pib-chev-${i}">&#9660;</span>
+    </div>
+    <div class="card-body" id="pib-${i}">
+      <div class="fg"><label>Publication / Platform Name</label><input type="text" value="${x(item.name)}" oninput="pi_set(${i},'name',this.value);document.querySelector('#pic-${i} .card-name').textContent=this.value||'Untitled';dirty_set('pages')"></div>
+      <div class="fg"><label>Description</label><textarea rows="2" oninput="pi_set(${i},'desc',this.value);dirty_set('pages')">${x(item.desc)}</textarea></div>
+    </div>
+  </div>`;
+}
+
+function pi_set(i, key, val) {
+  if (!store.pages.content.press_items) store.pages.content.press_items = [];
+  store.pages.content.press_items[i][key] = val;
+}
+
+function newPressItem() {
+  if (!store.pages.content.press_items) store.pages.content.press_items = [];
+  store.pages.content.press_items.push({ name: 'New Press Item', desc: '' });
+  dirty_set('pages');
+  renderPressItems();
+  const newIdx = store.pages.content.press_items.length - 1;
+  toggleCard('pib', newIdx, true);
+}
+
+function delPressItem(i) {
+  store.pages.content.press_items.splice(i, 1);
+  dirty_set('pages');
+  renderPressItems();
 }
 
 function pages_set(key, val) {

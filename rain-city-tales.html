@@ -67,13 +67,13 @@
           <span class="label">Gay Contemporary Romance &nbsp;&middot;&nbsp; Seattle</span>
           <h1 style="margin-top:.5rem">Rain City Tales</h1>
           <div class="divider"></div>
-          <p class="lead">Nine interconnected stories of men finding love, redemption, and second chances in Seattle's rain-soaked streets.</p>
-          <p style="color:var(--color-text-muted); margin-top:1rem; max-width:60ch;">
+          <p class="lead" id="rct-hero-lead">Nine interconnected stories of men finding love, redemption, and second chances in Seattle's rain-soaked streets.</p>
+          <p id="rct-hero-body" style="color:var(--color-text-muted); margin-top:1rem; max-width:60ch;">
             From a police officer who must choose between fear and love, to a fireman returning home to find his heart in an unexpected place — the Rain City Tales series follows a cast of real, flawed, deeply human men navigating the full spectrum of romance, desire, and reinvention.
           </p>
           <div style="margin-top:var(--sp-lg); display:flex; gap:var(--sp-sm); flex-wrap:wrap;">
-            <a href="https://www.amazon.com/s?k=rain+city+tales+brent+archer" class="btn btn-primary" target="_blank" rel="noopener">Shop All on Amazon</a>
-            <a href="https://www.kobo.com/us/en/search?query=rain+city+tales+brent+archer" class="btn btn-outline" target="_blank" rel="noopener">Shop All on Kobo</a>
+            <a id="rct-amazon-link" href="https://www.amazon.com/s?k=rain+city+tales+brent+archer" class="btn btn-primary" target="_blank" rel="noopener">Shop All on Amazon</a>
+            <a id="rct-kobo-link" href="https://www.kobo.com/us/en/search?query=rain+city+tales+brent+archer" class="btn btn-outline" target="_blank" rel="noopener">Shop All on Kobo</a>
           </div>
         </div>
       </div>
@@ -151,6 +151,15 @@
   </footer>
 
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    fetch('/data/site-content.json').then(function(r){return r.json();}).then(function(d){
+      var el;
+      if(d.rct_hero_lead){el=document.getElementById('rct-hero-lead');if(el)el.textContent=d.rct_hero_lead;}
+      if(d.rct_hero_body){el=document.getElementById('rct-hero-body');if(el)el.textContent=d.rct_hero_body;}
+      if(d.rct_amazon_url){el=document.getElementById('rct-amazon-link');if(el)el.href=d.rct_amazon_url;}
+      if(d.rct_kobo_url){el=document.getElementById('rct-kobo-link');if(el)el.href=d.rct_kobo_url;}
+    }).catch(function(){});
+  </script>
   <script src="js/main.js"></script>
 </body>
 </html>

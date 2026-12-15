@@ -63,7 +63,7 @@
       <div class="container">
         <span class="label">Beyond the Series</span>
         <h1>Standalones &amp; More</h1>
-        <p class="lead">Standalone novels, anthologies, and short stories that defy easy categorization.</p>
+        <p class="lead" id="stan-hero-lead">Standalone novels, anthologies, and short stories that defy easy categorization.</p>
       </div>
     </div>
 
@@ -173,6 +173,12 @@
   </footer>
 
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    fetch('/data/site-content.json').then(function(r){return r.json();}).then(function(d){
+      var el;
+      if(d.stan_hero_lead){el=document.getElementById('stan-hero-lead');if(el)el.textContent=d.stan_hero_lead;}
+    }).catch(function(){});
+  </script>
   <script src="js/main.js"></script>
 </body>
 </html>

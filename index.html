@@ -97,12 +97,12 @@
       <div class="container hero-inner">
         <div class="hero-text">
           <div class="hero-eyebrow">
-            <span class="label">#ownvoices Gay Contemporary Romance</span>
+            <span class="label" id="hero-eyebrow">#ownvoices Gay Contemporary Romance</span>
           </div>
-          <h1 class="hero-title">
+          <h1 class="hero-title" id="hero-title">
             Stories of <em>Hot Men</em><br>and the Men<br>Who Love Them
           </h1>
-          <p class="hero-desc">
+          <p class="hero-desc" id="hero-desc">
             Pacific Northwest author Brent Archer writes gay romance novels centered on redemption, second chances, and deeply human connections — with plenty of steam along the way.
           </p>
           <div class="hero-actions">
@@ -206,10 +206,10 @@
             <div class="divider"></div>
             <h2 id="about-teaser-heading">Meet Brent Archer</h2>
             <p class="lead">Pacific Northwest writer. Wine shop regular. Incurable traveler.</p>
-            <p style="color:var(--color-text-muted); margin-top:1rem; margin-bottom:1.5rem;">
+            <p id="home-teaser-p1" style="color:var(--color-text-muted); margin-top:1rem; margin-bottom:1.5rem;">
               Brent Archer is an #ownvoices gay contemporary romance writer based in the Pacific Northwest. His work weaves together stories of redemption, second chances, and deeply human love — written from lived experience, seasoned by travel across continents, and yes, probably a glass of something nice from the shop.
             </p>
-            <p style="color:var(--color-text-muted); margin-bottom:1.5rem;">
+            <p id="home-teaser-p2" style="color:var(--color-text-muted); margin-bottom:1.5rem;">
               Featured in <strong style="color:var(--color-text)">Stonewall News</strong> and published through House of Erotica and Cleis Press, Brent began his writing journey in 2012 at the encouragement of his cousin, bestselling author Delilah Devlin.
             </p>
             <a href="about.html" class="btn btn-outline">Full Bio &rarr;</a>
@@ -322,6 +322,11 @@
       if(d.series_rct_desc){el=document.getElementById('series-rct-desc');if(el)el.textContent=d.series_rct_desc;}
       if(d.series_brc_desc){el=document.getElementById('series-brc-desc');if(el)el.textContent=d.series_brc_desc;}
       if(d.series_stan_desc){el=document.getElementById('series-stan-desc');if(el)el.textContent=d.series_stan_desc;}
+      if(d.home_hero_eyebrow){el=document.getElementById('hero-eyebrow');if(el)el.textContent=d.home_hero_eyebrow;}
+      if(d.home_hero_title){el=document.getElementById('hero-title');if(el)el.textContent=d.home_hero_title;}
+      if(d.home_hero_desc){el=document.getElementById('hero-desc');if(el)el.textContent=d.home_hero_desc;}
+      if(d.home_teaser_para1){el=document.getElementById('home-teaser-p1');if(el)el.textContent=d.home_teaser_para1;}
+      if(d.home_teaser_para2){el=document.getElementById('home-teaser-p2');if(el)el.textContent=d.home_teaser_para2;}
     }).catch(function(){});
   </script>
   <script src="js/main.js"></script>
