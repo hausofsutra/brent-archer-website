@@ -603,7 +603,8 @@ function snCardHTML(n, i) {
         <div class="fg"><label>Kobo URL</label><input type="url" value="${x(n.kobo_url)}" oninput="sn_set(${i},'kobo_url',this.value);dirty_set('stan')"></div>
         <div class="fg"><label>Print URL</label><input type="url" value="${x(n.print_url)}" oninput="sn_set(${i},'print_url',this.value);dirty_set('stan')"></div>
         <div class="fg span2">
-          <div class="tog-row"><label class="tog"><input type="checkbox" ${n.featured?'checked':''} onchange="sn_set(${i},'featured',this.checked);dirty_set('stan')"><span class="tog-track"></span></label><span class="tog-label">Featured on Standalones page</span></div>
+          <div class="tog-row" style="margin-bottom:10px"><label class="tog"><input type="checkbox" ${n.featured?'checked':''} onchange="sn_set(${i},'featured',this.checked);dirty_set('stan')"><span class="tog-track"></span></label><span class="tog-label">Featured on Standalones page</span></div>
+          <div class="tog-row"><label class="tog"><input type="checkbox" ${n.out_of_print?'checked':''} onchange="sn_set(${i},'out_of_print',this.checked);dirty_set('stan')"><span class="tog-track"></span></label><span class="tog-label">Out of Print</span></div>
         </div>
         <div class="fg span2" style="padding-top:4px"><button class="btn btn-sm btn-danger" onclick="delSN(${i})">Delete Novel</button></div>
       </div>
@@ -635,6 +636,9 @@ function anthCardHTML(a, i) {
             <div class="upload-msg" id="anthcmsg-${i}"></div>
           </div>
         </div>
+        <div class="fg span2">
+          <div class="tog-row"><label class="tog"><input type="checkbox" ${a.out_of_print?'checked':''} onchange="anth_set(${i},'out_of_print',this.checked);dirty_set('stan')"><span class="tog-track"></span></label><span class="tog-label">Out of Print</span></div>
+        </div>
         <div class="fg span2" style="padding-top:4px"><button class="btn btn-sm btn-danger" onclick="delAnth(${i})">Delete</button></div>
       </div>
     </div>
@@ -661,6 +665,9 @@ function gsCardHTML(b, i) {
             <input type="file" id="gscfile-${i}" accept="image/*" style="display:none" onchange="upGSCover(${i},this)">
             <div class="upload-msg" id="gscmsg-${i}"></div>
           </div>
+        </div>
+        <div class="fg span2">
+          <div class="tog-row"><label class="tog"><input type="checkbox" ${b.out_of_print?'checked':''} onchange="gs_set(${i},'out_of_print',this.checked);dirty_set('stan')"><span class="tog-track"></span></label><span class="tog-label">Out of Print</span></div>
         </div>
       </div>
     </div>
