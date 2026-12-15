@@ -407,9 +407,9 @@ function evCardHTML(ev, i) {
         <div class="fg"><label>State</label><input type="text" value="${x(ev.state)}" oninput="ev_set(${i},'state',this.value);dirty_set('events')" style="max-width:90px"></div>
         <div class="fg"><label>Ticket URL <small style="color:#64748b">(optional)</small></label><input type="url" value="${x(ev.ticket_url)}" oninput="ev_set(${i},'ticket_url',this.value);dirty_set('events')"></div>
         <div class="fg span2">
-          <label>Event Poster</label>
-          <input type="url" id="ev-poster-${i}" value="${x(ev.poster_url)}" placeholder="Paste image URL or upload below" oninput="ev_set(${i},'poster_url',this.value);dirty_set('events')" style="margin-bottom:8px">
-          <label class="upload-btn-label" for="ev-pfile-${i}">Upload Poster Image</label>
+          <label>Event Poster Image</label>
+          ${ev.poster_url ? `<div style="margin-bottom:8px"><img src="${x(ev.poster_url)}" style="max-height:80px;border-radius:4px;border:1px solid #2a3d57" onerror="this.style.display='none'"></div>` : ''}
+          <label class="upload-btn-label" for="ev-pfile-${i}">Attach Poster Image</label>
           <input type="file" id="ev-pfile-${i}" accept="image/*" style="display:none" onchange="upEvPoster(${i},this)">
           <span class="upload-msg" id="ev-pmsg-${i}"></span>
         </div>
@@ -425,7 +425,6 @@ async function upEvPoster(i, inp) {
   try {
     const url = await uploadImg(inp.files[0], document.getElementById(`ev-pmsg-${i}`));
     store.events.content.events[i].poster_url = url;
-    document.getElementById(`ev-poster-${i}`).value = url;
     dirty_set('events');
   } catch {}
 }
@@ -476,13 +475,9 @@ function bookFormHTML(sec, b, i) {
     <div class="cover-wrap">
       ${b.cover_url ? `<img class="cover-prev" id="${sec}cimg-${i}" src="${b.cover_url}" onerror="this.style.display='none'">` : `<div class="cover-prev-ph" id="${sec}cimg-${i}">No Cover</div>`}
       <div class="cover-controls">
-        <label class="upload-btn-label" for="${sec}cfile-${i}">Upload New Cover</label>
+        <label class="upload-btn-label" for="${sec}cfile-${i}">Attach New Cover Image</label>
         <input type="file" id="${sec}cfile-${i}" accept="image/*" style="display:none" onchange="upCover('${sec}',${i},this)">
         <div class="upload-msg" id="${sec}cmsg-${i}"></div>
-        <div class="fg" style="margin-top:10px">
-          <label>Or paste URL</label>
-          <input type="url" id="${sec}curl-${i}" value="${x(b.cover_url)}" oninput="bk_set('${sec}',${i},'cover_url',this.value);refreshThumb('${sec}',${i},this.value);dirty_set('${sec}')">
-        </div>
       </div>
     </div>
     <div class="grid2">
@@ -587,12 +582,9 @@ function snCardHTML(n, i) {
       <div class="cover-wrap">
         ${n.cover_url?`<img class="cover-prev" id="sncimg-${i}" src="${n.cover_url}">`:`<div class="cover-prev-ph" id="sncimg-${i}">No Cover</div>`}
         <div class="cover-controls">
-          <label class="upload-btn-label" for="sncfile-${i}">Upload Cover</label>
+          <label class="upload-btn-label" for="sncfile-${i}">Attach New Cover Image</label>
           <input type="file" id="sncfile-${i}" accept="image/*" style="display:none" onchange="upSNCover(${i},this)">
           <div class="upload-msg" id="sncmsg-${i}"></div>
-          <div class="fg" style="margin-top:10px"><label>Or paste URL</label>
-            <input type="url" id="sncurl-${i}" value="${x(n.cover_url)}" oninput="sn_set(${i},'cover_url',this.value);dirty_set('stan')">
-          </div>
         </div>
       </div>
       <div class="grid2">
@@ -627,7 +619,13 @@ function anthCardHTML(a, i) {
         <div class="fg span2"><label>Blurb</label><textarea oninput="anth_set(${i},'blurb',this.value);dirty_set('stan')">${x(a.blurb)}</textarea></div>
         <div class="fg"><label>Amazon URL</label><input type="url" value="${x(a.amazon_url)}" oninput="anth_set(${i},'amazon_url',this.value);dirty_set('stan')"></div>
         <div class="fg"><label>Kobo URL</label><input type="url" value="${x(a.kobo_url)}" oninput="anth_set(${i},'kobo_url',this.value);dirty_set('stan')"></div>
-        <div class="fg span2"><label>Cover Image URL</label><input type="url" value="${x(a.cover_url)}" oninput="anth_set(${i},'cover_url',this.value);dirty_set('stan')"></div>
+        <div class="fg span2">
+          <label>Cover Image</label>
+          ${a.cover_url ? `<div style="margin-bottom:8px"><img src="${x(a.cover_url)}" style="max-width:50px;max-height:75px;border-radius:4px;border:1px solid #2a3d57" onerror="this.style.display='none'"></div>` : ''}
+          <label class="upload-btn-label" for="anthcfile-${i}">Attach Cover Image</label>
+          <input type="file" id="anthcfile-${i}" accept="image/*" style="display:none" onchange="upAnthCover(${i},this)">
+          <div class="upload-msg" id="anthcmsg-${i}"></div>
+        </div>
         <div class="fg span2" style="padding-top:4px"><button class="btn btn-sm btn-danger" onclick="delAnth(${i})">Delete</button></div>
       </div>
     </div>
@@ -646,7 +644,13 @@ function gsCardHTML(b, i) {
         <div class="fg"><label>Title</label><input type="text" value="${x(b.title)}" oninput="gs_set(${i},'title',this.value);dirty_set('stan')"></div>
         <div class="fg"><label>Year</label><input type="text" value="${x(b.year)}" oninput="gs_set(${i},'year',this.value);dirty_set('stan')"></div>
         <div class="fg span2"><label>Blurb</label><textarea oninput="gs_set(${i},'blurb',this.value);dirty_set('stan')">${x(b.blurb)}</textarea></div>
-        <div class="fg span2"><label>Cover Image URL</label><input type="url" value="${x(b.cover_url)}" oninput="gs_set(${i},'cover_url',this.value);dirty_set('stan')"></div>
+        <div class="fg span2">
+          <label>Cover Image</label>
+          ${b.cover_url ? `<div style="margin-bottom:8px"><img src="${x(b.cover_url)}" style="max-width:50px;max-height:75px;border-radius:4px;border:1px solid #2a3d57" onerror="this.style.display='none'"></div>` : ''}
+          <label class="upload-btn-label" for="gscfile-${i}">Attach Cover Image</label>
+          <input type="file" id="gscfile-${i}" accept="image/*" style="display:none" onchange="upGSCover(${i},this)">
+          <div class="upload-msg" id="gscmsg-${i}"></div>
+        </div>
       </div>
     </div>
   </div>`;
@@ -661,8 +665,25 @@ async function upSNCover(i, inp) {
   try {
     const url = await uploadImg(inp.files[0], document.getElementById(`sncmsg-${i}`));
     sn_set(i,'cover_url',url);
-    const u = document.getElementById(`sncurl-${i}`); if(u) u.value = url;
     const img = document.getElementById(`sncimg-${i}`); if(img) img.src = url;
+    dirty_set('stan');
+  } catch {}
+}
+
+async function upAnthCover(i, inp) {
+  if (!inp.files[0]) return;
+  try {
+    const url = await uploadImg(inp.files[0], document.getElementById(`anthcmsg-${i}`));
+    anth_set(i,'cover_url',url);
+    dirty_set('stan');
+  } catch {}
+}
+
+async function upGSCover(i, inp) {
+  if (!inp.files[0]) return;
+  try {
+    const url = await uploadImg(inp.files[0], document.getElementById(`gscmsg-${i}`));
+    gs_set(i,'cover_url',url);
     dirty_set('stan');
   } catch {}
 }
