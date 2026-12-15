@@ -331,12 +331,16 @@ function renderBookCard(book) {
   if (book.print_url)  links.push(`<a href="${book.print_url}"  class="btn btn-sm btn-ghost"   target="_blank" rel="noopener">Print</a>`);
 
   const yearLabel = book.year_label || book.year;
+  const newReleaseBadge = book.badge === 'gold'
+    ? '<div class="book-new-release"><span class="badge badge-gold">New Release</span></div>'
+    : '';
 
   return `
     <article class="book-card">
       <div class="book-cover">
         <img src="${book.cover_url}" alt="${book.title} cover" loading="lazy">
         <div class="book-number"><span class="badge badge-${book.badge}">Book ${book.number}</span></div>
+        ${newReleaseBadge}
       </div>
       <div class="book-meta">
         <p class="book-year">${yearLabel}</p>
