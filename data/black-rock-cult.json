@@ -2,7 +2,7 @@
   "books": [
     {
       "kobo_url": "https://www.kobo.com/us/en/ebook/rediscovering-todd",
-      "badge": "gold",
+      "badge": "dark",
       "cover_url": "/images/uploads/rediscovering-todd-large-1440.jpg",
       "number": "1",
       "year_label": "",
@@ -16,7 +16,7 @@
     },
     {
       "kobo_url": "https://www.kobo.com/us/en/ebook/hiding-hayden",
-      "badge": "dark",
+      "badge": "gold",
       "cover_url": "/images/uploads/hiding-hayden-large.jpg",
       "number": "2",
       "year_label": "2026 · Latest",
