@@ -568,6 +568,10 @@ function renderStandalones() {
     <div class="subsection">
       <div class="subsection-label">Golden Sceptre Series <small style="font-size:11px;color:#475569;text-transform:none;letter-spacing:0;font-weight:400">(out of print)</small></div>
       <div id="gs-list">${d.golden_sceptre.map((b,i) => gsCardHTML(b,i)).join('')}</div>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">Out of Print Standalones <button class="btn btn-add btn-sm" onclick="newOOP()" style="text-transform:none;letter-spacing:0">+ Add</button></div>
+      <div id="oop-list">${d.out_of_print_standalones.map((b,i) => oopCardHTML(b,i)).join('')}</div>
     </div>`;
 }
 
@@ -656,9 +660,37 @@ function gsCardHTML(b, i) {
   </div>`;
 }
 
+function oopCardHTML(b, i) {
+  return `<div class="card" id="oopc-${i}">
+    <div class="card-head" onclick="toggleCard('oop',${i})">
+      ${b.cover_url?`<img class="thumb" src="${b.cover_url}" onerror="this.style.display='none'">`:`<div class="thumb-ph">No Cover</div>`}
+      <div class="card-info"><div class="card-name">${x(b.title)}</div><div class="card-sub">${x(b.year)}${b.publisher?' · '+x(b.publisher):''} · Out of Print</div></div>
+      <div class="chevron" id="oopchev-${i}">▼</div>
+    </div>
+    <div class="card-body" id="oopbody-${i}">
+      <div class="cover-wrap">
+        ${b.cover_url?`<img class="cover-prev" id="oopcimg-${i}" src="${b.cover_url}">`:`<div class="cover-prev-ph" id="oopcimg-${i}">No Cover</div>`}
+        <div class="cover-controls">
+          <label class="upload-btn-label" for="oopcfile-${i}">Attach Cover Image</label>
+          <input type="file" id="oopcfile-${i}" accept="image/*" style="display:none" onchange="upOOPCover(${i},this)">
+          <div class="upload-msg" id="oopcmsg-${i}"></div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="fg"><label>Title</label><input type="text" value="${x(b.title)}" oninput="oop_set(${i},'title',this.value);dirty_set('stan')"></div>
+        <div class="fg"><label>Year</label><input type="text" value="${x(b.year)}" oninput="oop_set(${i},'year',this.value);dirty_set('stan')"></div>
+        <div class="fg span2"><label>Publisher</label><input type="text" value="${x(b.publisher)}" oninput="oop_set(${i},'publisher',this.value);dirty_set('stan')"></div>
+        <div class="fg span2"><label>Blurb</label><textarea oninput="oop_set(${i},'blurb',this.value);dirty_set('stan')">${x(b.blurb)}</textarea></div>
+        <div class="fg span2" style="padding-top:4px"><button class="btn btn-sm btn-danger" onclick="delOOP(${i})">Delete</button></div>
+      </div>
+    </div>
+  </div>`;
+}
+
 function sn_set(i,k,v){store.stan.content.standalone_novels[i][k]=v}
 function anth_set(i,k,v){store.stan.content.anthologies[i][k]=v}
 function gs_set(i,k,v){store.stan.content.golden_sceptre[i][k]=v}
+function oop_set(i,k,v){store.stan.content.out_of_print_standalones[i][k]=v}
 
 async function upSNCover(i, inp) {
   if (!inp.files[0]) return;
@@ -686,6 +718,29 @@ async function upGSCover(i, inp) {
     gs_set(i,'cover_url',url);
     dirty_set('stan');
   } catch {}
+}
+
+async function upOOPCover(i, inp) {
+  if (!inp.files[0]) return;
+  try {
+    const url = await uploadImg(inp.files[0], document.getElementById(`oopcmsg-${i}`));
+    oop_set(i,'cover_url',url);
+    const img = document.getElementById(`oopcimg-${i}`); if(img) img.src = url;
+    dirty_set('stan');
+  } catch {}
+}
+
+function newOOP() {
+  store.stan.content.out_of_print_standalones.push({title:'',year:'',publisher:'',cover_url:'',blurb:''});
+  dirty_set('stan'); renderStandalones();
+  const ni = store.stan.content.out_of_print_standalones.length - 1;
+  toggleCard('oop', ni, true);
+}
+
+function delOOP(i) {
+  if (!confirm('Delete this entry?')) return;
+  store.stan.content.out_of_print_standalones.splice(i,1);
+  dirty_set('stan'); renderStandalones();
 }
 
 function newSN() {
