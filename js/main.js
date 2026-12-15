@@ -328,6 +328,7 @@ function renderBookCard(book) {
   const links = [];
   if (book.amazon_url) links.push(`<a href="${book.amazon_url}" class="btn btn-sm btn-primary" target="_blank" rel="noopener">Kindle</a>`);
   if (book.kobo_url)   links.push(`<a href="${book.kobo_url}"   class="btn btn-sm btn-outline" target="_blank" rel="noopener">Kobo</a>`);
+  if (book.bn_url)     links.push(`<a href="${book.bn_url}"     class="btn btn-sm btn-ghost"   target="_blank" rel="noopener">B&amp;N</a>`);
   if (book.print_url)  links.push(`<a href="${book.print_url}"  class="btn btn-sm btn-ghost"   target="_blank" rel="noopener">Print</a>`);
 
   const yearLabel = book.year_label || book.year;
