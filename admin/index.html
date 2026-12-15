@@ -1,11 +1,750 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Brent Archer — Site Admin</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brent Archer — Site Manager</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0a0f1a;color:#e2e8f0;min-height:100vh}
+
+/* LOGIN */
+#login-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+.login-box{background:#182030;border:1px solid #2a3d57;border-radius:12px;padding:48px 40px;width:100%;max-width:440px;text-align:center}
+.login-eyebrow{font-size:12px;color:#64748b;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.login-title{font-size:28px;font-weight:700;margin-bottom:8px}
+.login-sub{color:#94a3b8;font-size:14px;margin-bottom:32px}
+.login-box label{display:block;text-align:left;font-size:12px;color:#94a3b8;margin-bottom:5px}
+.login-box input[type=password]{width:100%;padding:12px 16px;background:#0a0f1a;border:1px solid #2a3d57;border-radius:8px;color:#e2e8f0;font-size:14px;outline:none;margin-bottom:12px}
+.login-box input[type=password]:focus{border-color:#0f766e}
+.remember-row{display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8;cursor:pointer;margin-bottom:24px;text-align:left}
+.remember-row input{width:auto;cursor:pointer}
+.btn-primary{width:100%;padding:13px;background:#0f766e;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer}
+.btn-primary:hover{background:#0d9488}
+.login-error{color:#f87171;font-size:13px;margin-top:12px;min-height:20px}
+
+/* APP SHELL */
+#app{display:none}
+.app-header{background:#182030;border-bottom:1px solid #2a3d57;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100}
+.app-brand{font-size:15px;font-weight:700;color:#0f766e}
+.btn-logout{background:none;border:1px solid #2a3d57;color:#94a3b8;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:13px}
+.btn-logout:hover{border-color:#94a3b8;color:#e2e8f0}
+.tabs{display:flex;border-bottom:1px solid #2a3d57;background:#182030;padding:0 24px;gap:4px;overflow-x:auto}
+.tab-btn{padding:14px 18px;background:none;border:none;border-bottom:3px solid transparent;color:#94a3b8;cursor:pointer;font-size:14px;font-weight:500;white-space:nowrap;transition:color .15s}
+.tab-btn:hover{color:#e2e8f0}
+.tab-btn.active{color:#0f766e;border-bottom-color:#0f766e}
+.tab-panel{display:none;padding:28px 24px 100px;max-width:860px;margin:0 auto}
+.tab-panel.active{display:block}
+
+/* SECTION */
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.section-title{font-size:22px;font-weight:700}
+.subsection{margin-bottom:32px}
+.subsection-label{font-size:12px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #2a3d57;display:flex;align-items:center;justify-content:space-between}
+
+/* BUTTONS */
+.btn{padding:9px 18px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:background .15s}
+.btn-add{background:#0f766e;color:#fff}
+.btn-add:hover{background:#0d9488}
+.btn-save-fixed{background:#1e40af;color:#fff}
+.btn-save-fixed:hover{background:#1d4ed8}
+.btn-save-fixed:disabled{background:#1e2d42;color:#475569;cursor:not-allowed}
+.btn-sm{padding:5px 12px;font-size:12px}
+.btn-ghost{background:#182030;border:1px solid #2a3d57;color:#94a3b8}
+.btn-ghost:hover{border-color:#94a3b8;color:#e2e8f0}
+.btn-danger{background:none;border:1px solid #ef4444;color:#ef4444}
+.btn-danger:hover{background:#ef444415}
+
+/* CARDS */
+.card{background:#1e2d42;border:1px solid #2a3d57;border-radius:10px;margin-bottom:10px;overflow:hidden}
+.card-head{padding:14px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;user-select:none}
+.card-head:hover{background:#243348}
+.thumb{width:42px;height:63px;object-fit:cover;border-radius:4px;background:#2a3d57;flex-shrink:0}
+.thumb-ph{width:42px;height:63px;background:#2a3d57;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#475569;font-size:9px;text-align:center;flex-shrink:0}
+.card-info{flex:1;min-width:0}
+.card-label{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.8px}
+.card-name{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-sub{font-size:12px;color:#94a3b8;margin-top:1px}
+.chevron{color:#475569;font-size:11px;flex-shrink:0;transition:transform .2s}
+.chevron.open{transform:rotate(180deg)}
+.card-body{display:none;padding:18px;border-top:1px solid #2a3d57}
+.card-body.open{display:block}
+
+/* FORMS */
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:12px;color:#94a3b8;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid2 .span2{grid-column:1/-1}
+input[type=text],input[type=url],input[type=date],textarea,select{width:100%;padding:9px 12px;background:#0a0f1a;border:1px solid #2a3d57;border-radius:6px;color:#e2e8f0;font-size:13px;outline:none;font-family:inherit}
+input:focus,textarea:focus,select:focus{border-color:#0f766e}
+textarea{resize:vertical;min-height:76px;line-height:1.5}
+select option{background:#182030}
+
+/* TOGGLE */
+.tog-row{display:flex;align-items:center;gap:10px}
+.tog{position:relative;width:38px;height:21px;flex-shrink:0}
+.tog input{opacity:0;width:0;height:0}
+.tog-track{position:absolute;inset:0;background:#2a3d57;border-radius:21px;cursor:pointer;transition:.2s}
+.tog-track:before{content:'';position:absolute;width:15px;height:15px;left:3px;top:3px;background:#64748b;border-radius:50%;transition:.2s}
+.tog input:checked+.tog-track{background:#0f766e}
+.tog input:checked+.tog-track:before{transform:translateX(17px);background:#fff}
+.tog-label{font-size:13px;color:#94a3b8}
+
+/* COVER UPLOAD */
+.cover-wrap{display:flex;gap:16px;align-items:flex-start;margin-bottom:14px}
+.cover-prev{width:76px;height:114px;object-fit:cover;border-radius:6px;border:1px solid #2a3d57;flex-shrink:0;background:#2a3d57}
+.cover-prev-ph{width:76px;height:114px;background:#2a3d57;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#475569;font-size:10px;text-align:center;padding:8px;flex-shrink:0;border:1px solid #2a3d57}
+.cover-controls{flex:1;min-width:0}
+.upload-btn-label{display:inline-block;padding:8px 16px;background:#0a0f1a;border:1px dashed #2a3d57;border-radius:6px;color:#94a3b8;cursor:pointer;font-size:12px;font-weight:600}
+.upload-btn-label:hover{border-color:#0f766e;color:#0f766e}
+.upload-msg{font-size:11px;margin-top:5px;min-height:16px}
+.upload-msg.ok{color:#34d399}
+.upload-msg.err{color:#f87171}
+.upload-msg.go{color:#94a3b8}
+
+/* EVENT CARDS */
+.ev-card{background:#1e2d42;border:1px solid #2a3d57;border-radius:10px;margin-bottom:10px;overflow:hidden}
+.ev-head{padding:14px 18px;display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.ev-date{font-size:11px;color:#0f766e;font-weight:700;margin-bottom:3px}
+.ev-name{font-size:15px;font-weight:600}
+.ev-loc{font-size:12px;color:#94a3b8;margin-top:2px}
+.ev-btns{display:flex;gap:7px;flex-shrink:0;margin-top:2px}
+.ev-body{display:none;padding:18px;border-top:1px solid #2a3d57}
+.ev-body.open{display:block}
+
+/* SAVE BAR */
+.save-bar{position:fixed;bottom:0;left:0;right:0;background:#182030;border-top:1px solid #2a3d57;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;z-index:99}
+.save-msg{font-size:13px;min-height:18px}
+.save-msg.ok{color:#34d399}
+.save-msg.err{color:#f87171}
+.save-msg.go{color:#94a3b8}
+
+.loading{padding:48px 20px;text-align:center;color:#64748b}
+
+@media(max-width:600px){
+  .grid2{grid-template-columns:1fr}
+  .grid2 .span2{grid-column:1}
+  .tab-btn{padding:12px 12px;font-size:12px}
+  .login-box{padding:36px 24px}
+}
+</style>
 </head>
 <body>
-  <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-eyebrow">Site Manager</div>
+    <div class="login-title">Brent Archer</div>
+    <div class="login-sub">Enter your access token to continue</div>
+    <label for="tok">Access Token</label>
+    <input type="password" id="tok" placeholder="github_pat_…" autocomplete="current-password">
+    <label class="remember-row">
+      <input type="checkbox" id="remember" checked>
+      Keep me logged in on this device
+    </label>
+    <button class="btn-primary" onclick="doLogin()">Sign In</button>
+    <div class="login-error" id="login-err"></div>
+  </div>
+</div>
+
+<div id="app">
+  <div class="app-header">
+    <div class="app-brand">Brent Archer · Site Manager</div>
+    <button class="btn-logout" onclick="doLogout()">Sign Out</button>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="events" onclick="switchTab('events')">Events</button>
+    <button class="tab-btn" data-tab="rct" onclick="switchTab('rct')">Rain City Tales</button>
+    <button class="tab-btn" data-tab="brc" onclick="switchTab('brc')">Black Rock Cult</button>
+    <button class="tab-btn" data-tab="stan" onclick="switchTab('stan')">Standalones</button>
+  </div>
+
+  <!-- EVENTS -->
+  <div class="tab-panel active" id="panel-events">
+    <div class="loading" id="load-events">Loading…</div>
+    <div id="content-events" style="display:none">
+      <div class="section-header">
+        <div class="section-title">Events</div>
+        <button class="btn btn-add" onclick="newEvent()">+ Add Event</button>
+      </div>
+      <div id="list-events"></div>
+    </div>
+    <div class="save-bar">
+      <div class="save-msg" id="msg-events"></div>
+      <button class="btn btn-save-fixed" id="savebtn-events" onclick="saveSection('events')" disabled>Save Changes</button>
+    </div>
+  </div>
+
+  <!-- RCT -->
+  <div class="tab-panel" id="panel-rct">
+    <div class="loading" id="load-rct">Loading…</div>
+    <div id="content-rct" style="display:none">
+      <div class="section-header">
+        <div class="section-title">Rain City Tales</div>
+        <button class="btn btn-add" onclick="newBook('rct')">+ Add Book</button>
+      </div>
+      <div id="list-rct"></div>
+    </div>
+    <div class="save-bar">
+      <div class="save-msg" id="msg-rct"></div>
+      <button class="btn btn-save-fixed" id="savebtn-rct" onclick="saveSection('rct')" disabled>Save Changes</button>
+    </div>
+  </div>
+
+  <!-- BRC -->
+  <div class="tab-panel" id="panel-brc">
+    <div class="loading" id="load-brc">Loading…</div>
+    <div id="content-brc" style="display:none">
+      <div class="section-header">
+        <div class="section-title">Black Rock Cult</div>
+        <button class="btn btn-add" onclick="newBook('brc')">+ Add Book</button>
+      </div>
+      <div id="list-brc"></div>
+    </div>
+    <div class="save-bar">
+      <div class="save-msg" id="msg-brc"></div>
+      <button class="btn btn-save-fixed" id="savebtn-brc" onclick="saveSection('brc')" disabled>Save Changes</button>
+    </div>
+  </div>
+
+  <!-- STANDALONES -->
+  <div class="tab-panel" id="panel-stan">
+    <div class="loading" id="load-stan">Loading…</div>
+    <div id="content-stan" style="display:none">
+      <div class="section-header"><div class="section-title">Standalones & More</div></div>
+      <div id="list-stan"></div>
+    </div>
+    <div class="save-bar">
+      <div class="save-msg" id="msg-stan"></div>
+      <button class="btn btn-save-fixed" id="savebtn-stan" onclick="saveSection('stan')" disabled>Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const REPO = 'hausofsutra/brent-archer-website';
+const BRANCH = 'main';
+const PATHS = {
+  events: 'data/events.json',
+  rct:    'data/rain-city-tales.json',
+  brc:    'data/black-rock-cult.json',
+  stan:   'data/standalones.json'
+};
+
+let tok = '';
+let store = {}; // { section: { content, sha } }
+let dirty = {};
+
+// ── AUTH ──────────────────────────────────────────────
+
+function doLogin() {
+  const t = document.getElementById('tok').value.trim();
+  if (!t) { setLoginErr('Please enter your access token.'); return; }
+  setLoginErr('Checking…');
+  tok = t;
+  fetch(`https://api.github.com/repos/${REPO}`, { headers: authH() })
+    .then(r => {
+      if (!r.ok) throw new Error();
+      if (document.getElementById('remember').checked) localStorage.setItem('ba_tok', t);
+      launchApp();
+    })
+    .catch(() => { tok = ''; setLoginErr('Token not valid. Please try again.'); });
+}
+
+function doLogout() {
+  tok = ''; store = {}; dirty = {};
+  localStorage.removeItem('ba_tok');
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('tok').value = '';
+  document.getElementById('login-err').textContent = '';
+}
+
+function setLoginErr(msg) { document.getElementById('login-err').textContent = msg; }
+document.getElementById('tok').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+// Auto-login
+const saved = localStorage.getItem('ba_tok');
+if (saved) {
+  tok = saved;
+  fetch(`https://api.github.com/repos/${REPO}`, { headers: authH() })
+    .then(r => { if (r.ok) launchApp(); else { tok = ''; localStorage.removeItem('ba_tok'); } })
+    .catch(() => { tok = ''; localStorage.removeItem('ba_tok'); });
+}
+
+function launchApp() {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  ['events','rct','brc','stan'].forEach(loadSection);
+}
+
+function authH() {
+  return { Authorization: `token ${tok}`, Accept: 'application/vnd.github.v3+json' };
+}
+
+// ── GITHUB API ───────────────────────────────────────
+
+async function ghGet(path) {
+  const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, { headers: authH() });
+  if (!r.ok) throw new Error(`Could not load ${path}`);
+  return r.json();
+}
+
+async function ghPut(path, content, sha, msg) {
+  const str = JSON.stringify(content, null, 2);
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  const b64 = btoa(bin);
+  const body = { message: msg, content: b64, branch: BRANCH };
+  if (sha) body.sha = sha;
+  const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, {
+    method: 'PUT', headers: { ...authH(), 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  if (!r.ok) { const e = await r.json(); throw new Error(e.message || 'Save failed'); }
+  return r.json();
+}
+
+async function uploadImg(file, msgEl) {
+  setUploadMsg(msgEl, 'go', 'Uploading…');
+  const safe = file.name.replace(/[^a-z0-9.\-_]/gi, '-').toLowerCase();
+  const path = `images/uploads/${Date.now()}-${safe}`;
+  return new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onload = async e => {
+      const b64 = e.target.result.split(',')[1];
+      try {
+        const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, {
+          method: 'PUT',
+          headers: { ...authH(), 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: `Upload image: ${safe}`, content: b64, branch: BRANCH })
+        });
+        if (!r.ok) throw new Error();
+        setUploadMsg(msgEl, 'ok', 'Uploaded!');
+        res('/' + path);
+      } catch { setUploadMsg(msgEl, 'err', 'Upload failed. Try again.'); rej(); }
+    };
+    fr.readAsDataURL(file);
+  });
+}
+
+function setUploadMsg(el, cls, txt) {
+  if (!el) return;
+  el.className = `upload-msg ${cls}`;
+  el.textContent = txt;
+}
+
+// ── LOAD ─────────────────────────────────────────────
+
+async function loadSection(sec) {
+  try {
+    const res = await ghGet(PATHS[sec]);
+    const raw = atob(res.content.replace(/\s/g, ''));
+    const bytes = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+    const content = JSON.parse(new TextDecoder().decode(bytes));
+    store[sec] = { content, sha: res.sha };
+    dirty[sec] = false;
+    renderSection(sec);
+    document.getElementById(`load-${sec}`).style.display = 'none';
+    document.getElementById(`content-${sec}`).style.display = 'block';
+  } catch(e) {
+    document.getElementById(`load-${sec}`).textContent = `Error: ${e.message}`;
+  }
+}
+
+// ── TABS ─────────────────────────────────────────────
+
+function switchTab(sec) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === sec));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${sec}`));
+}
+
+// ── RENDER DISPATCH ───────────────────────────────────
+
+function renderSection(sec) {
+  if (sec === 'events') renderEvents();
+  else if (sec === 'rct') renderBookList('rct', store.rct.content.books);
+  else if (sec === 'brc') renderBookList('brc', store.brc.content.books);
+  else if (sec === 'stan') renderStandalones();
+}
+
+// ── EVENTS ───────────────────────────────────────────
+
+function renderEvents() {
+  const evs = store.events.content.events;
+  const sorted = [...evs].map((e, i) => ({ ...e, _i: i }))
+    .sort((a, b) => (a.date || '') < (b.date || '') ? -1 : 1);
+  document.getElementById('list-events').innerHTML = sorted.map(ev => evCardHTML(ev, ev._i)).join('');
+}
+
+function fmtDate(d) {
+  if (!d) return 'No date set';
+  const dt = new Date(d + 'T12:00:00');
+  return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+function evCardHTML(ev, i) {
+  return `<div class="ev-card" id="evc-${i}">
+    <div class="ev-head">
+      <div>
+        <div class="ev-date">${fmtDate(ev.date)}</div>
+        <div class="ev-name">${x(ev.name) || 'Untitled Event'}</div>
+        <div class="ev-loc">${[ev.venue, ev.city, ev.state].filter(Boolean).join(' · ')}</div>
+      </div>
+      <div class="ev-btns">
+        <button class="btn btn-sm btn-ghost" onclick="toggleEl('evb-${i}',this)">Edit</button>
+        <button class="btn btn-sm btn-danger" onclick="delEvent(${i})">Delete</button>
+      </div>
+    </div>
+    <div class="ev-body" id="evb-${i}">
+      <div class="grid2">
+        <div class="fg"><label>Date</label><input type="date" value="${x(ev.date)}" oninput="ev_set(${i},'date',this.value);dirty_set('events')"></div>
+        <div class="fg"><label>Event Name</label><input type="text" value="${x(ev.name)}" oninput="ev_set(${i},'name',this.value);dirty_set('events')"></div>
+        <div class="fg"><label>Venue</label><input type="text" value="${x(ev.venue)}" oninput="ev_set(${i},'venue',this.value);dirty_set('events')"></div>
+        <div class="fg"><label>City</label><input type="text" value="${x(ev.city)}" oninput="ev_set(${i},'city',this.value);dirty_set('events')"></div>
+        <div class="fg"><label>State</label><input type="text" value="${x(ev.state)}" oninput="ev_set(${i},'state',this.value);dirty_set('events')" style="max-width:90px"></div>
+        <div class="fg"><label>Ticket URL <small style="color:#64748b">(optional)</small></label><input type="url" value="${x(ev.ticket_url)}" oninput="ev_set(${i},'ticket_url',this.value);dirty_set('events')"></div>
+        <div class="fg span2">
+          <label>Event Poster</label>
+          <input type="url" id="ev-poster-${i}" value="${x(ev.poster_url)}" placeholder="Paste image URL or upload below" oninput="ev_set(${i},'poster_url',this.value);dirty_set('events')" style="margin-bottom:8px">
+          <label class="upload-btn-label" for="ev-pfile-${i}">Upload Poster Image</label>
+          <input type="file" id="ev-pfile-${i}" accept="image/*" style="display:none" onchange="upEvPoster(${i},this)">
+          <span class="upload-msg" id="ev-pmsg-${i}"></span>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function ev_set(i, k, v) { store.events.content.events[i][k] = v; }
+
+async function upEvPoster(i, inp) {
+  if (!inp.files[0]) return;
+  try {
+    const url = await uploadImg(inp.files[0], document.getElementById(`ev-pmsg-${i}`));
+    store.events.content.events[i].poster_url = url;
+    document.getElementById(`ev-poster-${i}`).value = url;
+    dirty_set('events');
+  } catch {}
+}
+
+function newEvent() {
+  store.events.content.events.unshift({ date: '', name: 'New Event', venue: '', city: '', state: 'WA', ticket_url: '', poster_url: '' });
+  dirty_set('events');
+  renderEvents();
+  toggleEl('evb-0', null, true);
+  document.getElementById('evc-0').scrollIntoView({ behavior: 'smooth' });
+}
+
+function delEvent(i) {
+  if (!confirm('Delete this event?')) return;
+  store.events.content.events.splice(i, 1);
+  dirty_set('events');
+  renderEvents();
+}
+
+// ── BOOKS ─────────────────────────────────────────────
+
+function renderBookList(sec, books) {
+  document.getElementById(`list-${sec}`).innerHTML = books.map((b, i) => bookCardHTML(sec, b, i)).join('');
+}
+
+function bookCardHTML(sec, b, i) {
+  const img = b.cover_url
+    ? `<img class="thumb" src="${b.cover_url}" onerror="this.style.display='none'">`
+    : `<div class="thumb-ph">No Cover</div>`;
+  return `<div class="card" id="${sec}c-${i}">
+    <div class="card-head" onclick="toggleCard('${sec}',${i})">
+      ${img}
+      <div class="card-info">
+        <div class="card-label">Book ${x(b.number)}</div>
+        <div class="card-name">${x(b.title)}</div>
+        <div class="card-sub">${x(b.year)}${b.coming_soon ? ' · Coming Soon' : ''}</div>
+      </div>
+      <div class="chevron" id="${sec}chev-${i}">▼</div>
+    </div>
+    <div class="card-body" id="${sec}body-${i}">
+      ${bookFormHTML(sec, b, i)}
+    </div>
+  </div>`;
+}
+
+function bookFormHTML(sec, b, i) {
+  return `
+    <div class="cover-wrap">
+      ${b.cover_url ? `<img class="cover-prev" id="${sec}cimg-${i}" src="${b.cover_url}" onerror="this.style.display='none'">` : `<div class="cover-prev-ph" id="${sec}cimg-${i}">No Cover</div>`}
+      <div class="cover-controls">
+        <label class="upload-btn-label" for="${sec}cfile-${i}">Upload New Cover</label>
+        <input type="file" id="${sec}cfile-${i}" accept="image/*" style="display:none" onchange="upCover('${sec}',${i},this)">
+        <div class="upload-msg" id="${sec}cmsg-${i}"></div>
+        <div class="fg" style="margin-top:10px">
+          <label>Or paste URL</label>
+          <input type="url" id="${sec}curl-${i}" value="${x(b.cover_url)}" oninput="bk_set('${sec}',${i},'cover_url',this.value);refreshThumb('${sec}',${i},this.value);dirty_set('${sec}')">
+        </div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="fg"><label>Book Number</label><input type="text" value="${x(b.number)}" oninput="bk_set('${sec}',${i},'number',this.value);dirty_set('${sec}')"></div>
+      <div class="fg"><label>Title</label><input type="text" value="${x(b.title)}" oninput="bk_set('${sec}',${i},'title',this.value);dirty_set('${sec}')"></div>
+      <div class="fg"><label>Year</label><input type="text" value="${x(b.year)}" oninput="bk_set('${sec}',${i},'year',this.value);dirty_set('${sec}')"></div>
+      <div class="fg"><label>Year Label <small style="color:#64748b">(e.g. "2024 · Latest")</small></label><input type="text" value="${x(b.year_label)}" oninput="bk_set('${sec}',${i},'year_label',this.value);dirty_set('${sec}')"></div>
+      <div class="fg span2"><label>Blurb</label><textarea oninput="bk_set('${sec}',${i},'blurb',this.value);dirty_set('${sec}')">${x(b.blurb)}</textarea></div>
+      <div class="fg"><label>Amazon / Kindle URL</label><input type="url" value="${x(b.amazon_url)}" oninput="bk_set('${sec}',${i},'amazon_url',this.value);dirty_set('${sec}')"></div>
+      <div class="fg"><label>Kobo URL</label><input type="url" value="${x(b.kobo_url)}" oninput="bk_set('${sec}',${i},'kobo_url',this.value);dirty_set('${sec}')"></div>
+      <div class="fg"><label>Print URL</label><input type="url" value="${x(b.print_url)}" oninput="bk_set('${sec}',${i},'print_url',this.value);dirty_set('${sec}')"></div>
+      <div class="fg"><label>Badge</label>
+        <select onchange="bk_set('${sec}',${i},'badge',this.value);dirty_set('${sec}')">
+          <option value="dark" ${b.badge==='dark'?'selected':''}>Dark — Default</option>
+          <option value="gold" ${b.badge==='gold'?'selected':''}>Gold — Latest</option>
+          <option value="wine" ${b.badge==='wine'?'selected':''}>Wine — Coming Soon</option>
+        </select>
+      </div>
+      <div class="fg span2">
+        <div class="tog-row">
+          <label class="tog"><input type="checkbox" ${b.coming_soon?'checked':''} onchange="bk_set('${sec}',${i},'coming_soon',this.checked);showHide('${sec}cy-${i}',this.checked);dirty_set('${sec}')"><span class="tog-track"></span></label>
+          <span class="tog-label">Coming Soon</span>
+        </div>
+        <div id="${sec}cy-${i}" style="margin-top:10px;${b.coming_soon?'':'display:none'}">
+          <label>Coming Year</label>
+          <input type="text" value="${x(b.coming_year)}" oninput="bk_set('${sec}',${i},'coming_year',this.value);dirty_set('${sec}')" style="max-width:100px">
+        </div>
+      </div>
+      <div class="fg span2" style="padding-top:4px">
+        <button class="btn btn-sm btn-danger" onclick="delBook('${sec}',${i})">Delete This Book</button>
+      </div>
+    </div>`;
+}
+
+function bk_set(sec, i, k, v) {
+  if (sec === 'rct') store.rct.content.books[i][k] = v;
+  else if (sec === 'brc') store.brc.content.books[i][k] = v;
+}
+
+function refreshThumb(sec, i, url) {
+  const el = document.getElementById(`${sec}cimg-${i}`);
+  if (el && url) el.src = url;
+}
+
+async function upCover(sec, i, inp) {
+  if (!inp.files[0]) return;
+  try {
+    const url = await uploadImg(inp.files[0], document.getElementById(`${sec}cmsg-${i}`));
+    bk_set(sec, i, 'cover_url', url);
+    const urlInp = document.getElementById(`${sec}curl-${i}`);
+    if (urlInp) urlInp.value = url;
+    refreshThumb(sec, i, url);
+    dirty_set(sec);
+  } catch {}
+}
+
+function newBook(sec) {
+  const books = sec === 'rct' ? store.rct.content.books : store.brc.content.books;
+  books.push({ number: String(books.length + 1), title: 'New Book', year: '', year_label: '', blurb: '', cover_url: '', amazon_url: '', kobo_url: '', print_url: '', badge: 'wine', coming_soon: true, coming_year: '' });
+  dirty_set(sec);
+  renderBookList(sec, books);
+  const ni = books.length - 1;
+  toggleCard(sec, ni, true);
+  document.getElementById(`${sec}c-${ni}`).scrollIntoView({ behavior: 'smooth' });
+}
+
+function delBook(sec, i) {
+  if (!confirm('Delete this book?')) return;
+  const books = sec === 'rct' ? store.rct.content.books : store.brc.content.books;
+  books.splice(i, 1);
+  dirty_set(sec);
+  renderBookList(sec, books);
+}
+
+// ── STANDALONES ───────────────────────────────────────
+
+function renderStandalones() {
+  const d = store.stan.content;
+  document.getElementById('list-stan').innerHTML = `
+    <div class="subsection">
+      <div class="subsection-label">Standalone Novels <button class="btn btn-add btn-sm" onclick="newSN()" style="text-transform:none;letter-spacing:0">+ Add</button></div>
+      <div id="sn-list">${d.standalone_novels.map((n,i) => snCardHTML(n,i)).join('')}</div>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">Anthology Contributions <button class="btn btn-add btn-sm" onclick="newAnth()" style="text-transform:none;letter-spacing:0">+ Add</button></div>
+      <div id="anth-list">${d.anthologies.map((a,i) => anthCardHTML(a,i)).join('')}</div>
+    </div>
+    <div class="subsection">
+      <div class="subsection-label">Golden Sceptre Series <small style="font-size:11px;color:#475569;text-transform:none;letter-spacing:0;font-weight:400">(out of print)</small></div>
+      <div id="gs-list">${d.golden_sceptre.map((b,i) => gsCardHTML(b,i)).join('')}</div>
+    </div>`;
+}
+
+function snCardHTML(n, i) {
+  return `<div class="card" id="snc-${i}">
+    <div class="card-head" onclick="toggleCard('sn',${i})">
+      ${n.cover_url?`<img class="thumb" src="${n.cover_url}" onerror="this.style.display='none'">`:`<div class="thumb-ph">No Cover</div>`}
+      <div class="card-info"><div class="card-name">${x(n.title)}</div><div class="card-sub">${x(n.year)}${n.featured?' · Featured':''}</div></div>
+      <div class="chevron" id="snchev-${i}">▼</div>
+    </div>
+    <div class="card-body" id="snbody-${i}">
+      <div class="cover-wrap">
+        ${n.cover_url?`<img class="cover-prev" id="sncimg-${i}" src="${n.cover_url}">`:`<div class="cover-prev-ph" id="sncimg-${i}">No Cover</div>`}
+        <div class="cover-controls">
+          <label class="upload-btn-label" for="sncfile-${i}">Upload Cover</label>
+          <input type="file" id="sncfile-${i}" accept="image/*" style="display:none" onchange="upSNCover(${i},this)">
+          <div class="upload-msg" id="sncmsg-${i}"></div>
+          <div class="fg" style="margin-top:10px"><label>Or paste URL</label>
+            <input type="url" id="sncurl-${i}" value="${x(n.cover_url)}" oninput="sn_set(${i},'cover_url',this.value);dirty_set('stan')">
+          </div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="fg"><label>Title</label><input type="text" value="${x(n.title)}" oninput="sn_set(${i},'title',this.value);dirty_set('stan')"></div>
+        <div class="fg"><label>Year</label><input type="text" value="${x(n.year)}" oninput="sn_set(${i},'year',this.value);dirty_set('stan')"></div>
+        <div class="fg span2"><label>Blurb</label><textarea oninput="sn_set(${i},'blurb',this.value);dirty_set('stan')">${x(n.blurb)}</textarea></div>
+        <div class="fg span2"><label>Extended Blurb <small style="color:#64748b">(optional)</small></label><textarea oninput="sn_set(${i},'blurb_extended',this.value);dirty_set('stan')">${x(n.blurb_extended)}</textarea></div>
+        <div class="fg"><label>Amazon URL</label><input type="url" value="${x(n.amazon_url)}" oninput="sn_set(${i},'amazon_url',this.value);dirty_set('stan')"></div>
+        <div class="fg"><label>Kobo URL</label><input type="url" value="${x(n.kobo_url)}" oninput="sn_set(${i},'kobo_url',this.value);dirty_set('stan')"></div>
+        <div class="fg"><label>Print URL</label><input type="url" value="${x(n.print_url)}" oninput="sn_set(${i},'print_url',this.value);dirty_set('stan')"></div>
+        <div class="fg span2">
+          <div class="tog-row"><label class="tog"><input type="checkbox" ${n.featured?'checked':''} onchange="sn_set(${i},'featured',this.checked);dirty_set('stan')"><span class="tog-track"></span></label><span class="tog-label">Featured on Standalones page</span></div>
+        </div>
+        <div class="fg span2" style="padding-top:4px"><button class="btn btn-sm btn-danger" onclick="delSN(${i})">Delete Novel</button></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function anthCardHTML(a, i) {
+  return `<div class="card" id="anthc-${i}">
+    <div class="card-head" onclick="toggleCard('anth',${i})">
+      ${a.cover_url?`<img class="thumb" src="${a.cover_url}" onerror="this.style.display='none'">`:`<div class="thumb-ph">No Cover</div>`}
+      <div class="card-info"><div class="card-name">"${x(a.story_title)}"</div><div class="card-sub">in ${x(a.anthology_title)} · ${x(a.year)}</div></div>
+      <div class="chevron" id="anthchev-${i}">▼</div>
+    </div>
+    <div class="card-body" id="anthbody-${i}">
+      <div class="grid2">
+        <div class="fg"><label>Story Title</label><input type="text" value="${x(a.story_title)}" oninput="anth_set(${i},'story_title',this.value);dirty_set('stan')"></div>
+        <div class="fg"><label>Anthology Title</label><input type="text" value="${x(a.anthology_title)}" oninput="anth_set(${i},'anthology_title',this.value);dirty_set('stan')"></div>
+        <div class="fg"><label>Year</label><input type="text" value="${x(a.year)}" oninput="anth_set(${i},'year',this.value);dirty_set('stan')" style="max-width:100px"></div>
+        <div class="fg span2"><label>Blurb</label><textarea oninput="anth_set(${i},'blurb',this.value);dirty_set('stan')">${x(a.blurb)}</textarea></div>
+        <div class="fg"><label>Amazon URL</label><input type="url" value="${x(a.amazon_url)}" oninput="anth_set(${i},'amazon_url',this.value);dirty_set('stan')"></div>
+        <div class="fg"><label>Kobo URL</label><input type="url" value="${x(a.kobo_url)}" oninput="anth_set(${i},'kobo_url',this.value);dirty_set('stan')"></div>
+        <div class="fg span2"><label>Cover Image URL</label><input type="url" value="${x(a.cover_url)}" oninput="anth_set(${i},'cover_url',this.value);dirty_set('stan')"></div>
+        <div class="fg span2" style="padding-top:4px"><button class="btn btn-sm btn-danger" onclick="delAnth(${i})">Delete</button></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function gsCardHTML(b, i) {
+  return `<div class="card" id="gsc-${i}">
+    <div class="card-head" onclick="toggleCard('gs',${i})">
+      ${b.cover_url?`<img class="thumb" src="${b.cover_url}" onerror="this.style.display='none'">`:`<div class="thumb-ph">No Cover</div>`}
+      <div class="card-info"><div class="card-label">Book ${x(b.number)}</div><div class="card-name">${x(b.title)}</div><div class="card-sub">${x(b.year)} · Out of Print</div></div>
+      <div class="chevron" id="gschev-${i}">▼</div>
+    </div>
+    <div class="card-body" id="gsbody-${i}">
+      <div class="grid2">
+        <div class="fg"><label>Title</label><input type="text" value="${x(b.title)}" oninput="gs_set(${i},'title',this.value);dirty_set('stan')"></div>
+        <div class="fg"><label>Year</label><input type="text" value="${x(b.year)}" oninput="gs_set(${i},'year',this.value);dirty_set('stan')"></div>
+        <div class="fg span2"><label>Blurb</label><textarea oninput="gs_set(${i},'blurb',this.value);dirty_set('stan')">${x(b.blurb)}</textarea></div>
+        <div class="fg span2"><label>Cover Image URL</label><input type="url" value="${x(b.cover_url)}" oninput="gs_set(${i},'cover_url',this.value);dirty_set('stan')"></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function sn_set(i,k,v){store.stan.content.standalone_novels[i][k]=v}
+function anth_set(i,k,v){store.stan.content.anthologies[i][k]=v}
+function gs_set(i,k,v){store.stan.content.golden_sceptre[i][k]=v}
+
+async function upSNCover(i, inp) {
+  if (!inp.files[0]) return;
+  try {
+    const url = await uploadImg(inp.files[0], document.getElementById(`sncmsg-${i}`));
+    sn_set(i,'cover_url',url);
+    const u = document.getElementById(`sncurl-${i}`); if(u) u.value = url;
+    const img = document.getElementById(`sncimg-${i}`); if(img) img.src = url;
+    dirty_set('stan');
+  } catch {}
+}
+
+function newSN() {
+  store.stan.content.standalone_novels.push({title:'New Novel',year:'',genre:'',featured:false,cover_url:'',blurb:'',blurb_extended:'',amazon_url:'',kobo_url:'',print_url:''});
+  dirty_set('stan'); renderStandalones();
+  const ni = store.stan.content.standalone_novels.length - 1;
+  toggleCard('sn', ni, true);
+}
+
+function delSN(i) {
+  if (!confirm('Delete this novel?')) return;
+  store.stan.content.standalone_novels.splice(i,1);
+  dirty_set('stan'); renderStandalones();
+}
+
+function newAnth() {
+  store.stan.content.anthologies.unshift({year:'',anthology_title:'',story_title:'',cover_url:'',blurb:'',amazon_url:'',kobo_url:'',print_url:'',out_of_print:false});
+  dirty_set('stan'); renderStandalones();
+  toggleCard('anth', 0, true);
+}
+
+function delAnth(i) {
+  if (!confirm('Delete this entry?')) return;
+  store.stan.content.anthologies.splice(i,1);
+  dirty_set('stan'); renderStandalones();
+}
+
+// ── SAVE ─────────────────────────────────────────────
+
+function dirty_set(sec) {
+  dirty[sec] = true;
+  document.getElementById(`savebtn-${sec}`).disabled = false;
+}
+
+async function saveSection(sec) {
+  const btn = document.getElementById(`savebtn-${sec}`);
+  const msg = document.getElementById(`msg-${sec}`);
+  btn.disabled = true; btn.textContent = 'Saving…';
+  msg.className = 'save-msg go'; msg.textContent = 'Saving…';
+  try {
+    const res = await ghPut(PATHS[sec], store[sec].content, store[sec].sha, `Update ${sec} via site manager`);
+    store[sec].sha = res.content.sha;
+    dirty[sec] = false;
+    msg.className = 'save-msg ok'; msg.textContent = 'Saved! Changes are live on the site.';
+    btn.textContent = 'Save Changes';
+    setTimeout(() => { msg.textContent = ''; msg.className = 'save-msg'; }, 5000);
+  } catch(e) {
+    msg.className = 'save-msg err'; msg.textContent = `Error: ${e.message}`;
+    btn.disabled = false; btn.textContent = 'Save Changes';
+  }
+}
+
+// ── UTILS ─────────────────────────────────────────────
+
+function x(s) {
+  if (s == null) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function toggleEl(id, btn, forceOpen) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const open = forceOpen !== undefined ? forceOpen : !el.classList.contains('open');
+  el.classList.toggle('open', open);
+  if (btn) btn.textContent = open ? 'Close' : 'Edit';
+}
+
+function toggleCard(prefix, i, forceOpen) {
+  const body = document.getElementById(`${prefix}body-${i}`);
+  const chev = document.getElementById(`${prefix}chev-${i}`);
+  if (!body) return;
+  const open = forceOpen !== undefined ? forceOpen : !body.classList.contains('open');
+  body.classList.toggle('open', open);
+  if (chev) chev.classList.toggle('open', open);
+}
+
+function showHide(id, show) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = show ? 'block' : 'none';
+}
+</script>
 </body>
 </html>
