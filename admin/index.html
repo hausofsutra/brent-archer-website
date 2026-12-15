@@ -90,14 +90,13 @@ select option{background:#182030}
 .tog input:checked+.tog-track:before{transform:translateX(17px);background:#fff}
 .tog-label{font-size:13px;color:#94a3b8}
 
-/* COVER UPLOAD */
-.cover-wrap{display:flex;gap:16px;align-items:flex-start;margin-bottom:14px}
-.cover-prev{width:76px;height:114px;object-fit:cover;border-radius:6px;border:1px solid #2a3d57;flex-shrink:0;background:#2a3d57}
-.cover-prev-ph{width:76px;height:114px;background:#2a3d57;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#475569;font-size:10px;text-align:center;padding:8px;flex-shrink:0;border:1px solid #2a3d57}
-.cover-controls{flex:1;min-width:0}
-.upload-btn-label{display:inline-block;padding:8px 16px;background:#0a0f1a;border:1px dashed #2a3d57;border-radius:6px;color:#94a3b8;cursor:pointer;font-size:12px;font-weight:600}
+/* IMAGE UPLOAD — consistent everywhere */
+.img-up{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:4px}
+.img-prev{width:80px;height:120px;object-fit:cover;border-radius:6px;border:1px solid #2a3d57;background:#2a3d57;display:block}
+.img-prev-wide{max-width:160px;max-height:100px;object-fit:contain;border-radius:6px;border:1px solid #2a3d57;background:#2a3d57;display:block}
+.upload-btn-label{display:inline-block;padding:9px 20px;background:#0a0f1a;border:1px dashed #2a3d57;border-radius:6px;color:#94a3b8;cursor:pointer;font-size:13px;font-weight:600}
 .upload-btn-label:hover{border-color:#0f766e;color:#0f766e}
-.upload-msg{font-size:11px;margin-top:5px;min-height:16px}
+.upload-msg{font-size:11px;margin-top:2px;min-height:16px}
 .upload-msg.ok{color:#34d399}
 .upload-msg.err{color:#f87171}
 .upload-msg.go{color:#94a3b8}
@@ -407,11 +406,13 @@ function evCardHTML(ev, i) {
         <div class="fg"><label>State</label><input type="text" value="${x(ev.state)}" oninput="ev_set(${i},'state',this.value);dirty_set('events')" style="max-width:90px"></div>
         <div class="fg"><label>Ticket URL <small style="color:#64748b">(optional)</small></label><input type="url" value="${x(ev.ticket_url)}" oninput="ev_set(${i},'ticket_url',this.value);dirty_set('events')"></div>
         <div class="fg span2">
-          <label>Event Poster Image</label>
-          ${ev.poster_url ? `<div style="margin-bottom:8px"><img src="${x(ev.poster_url)}" style="max-height:80px;border-radius:4px;border:1px solid #2a3d57" onerror="this.style.display='none'"></div>` : ''}
-          <label class="upload-btn-label" for="ev-pfile-${i}">Attach Poster Image</label>
-          <input type="file" id="ev-pfile-${i}" accept="image/*" style="display:none" onchange="upEvPoster(${i},this)">
-          <span class="upload-msg" id="ev-pmsg-${i}"></span>
+          <label>Event Poster</label>
+          <div class="img-up">
+            ${ev.poster_url ? `<img class="img-prev-wide" id="ev-pimg-${i}" src="${x(ev.poster_url)}" onerror="this.style.display='none'">` : ''}
+            <label class="upload-btn-label" for="ev-pfile-${i}">Upload Image</label>
+            <input type="file" id="ev-pfile-${i}" accept="image/*" style="display:none" onchange="upEvPoster(${i},this)">
+            <div class="upload-msg" id="ev-pmsg-${i}"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -472,10 +473,11 @@ function bookCardHTML(sec, b, i) {
 
 function bookFormHTML(sec, b, i) {
   return `
-    <div class="cover-wrap">
-      ${b.cover_url ? `<img class="cover-prev" id="${sec}cimg-${i}" src="${b.cover_url}" onerror="this.style.display='none'">` : `<div class="cover-prev-ph" id="${sec}cimg-${i}">No Cover</div>`}
-      <div class="cover-controls">
-        <label class="upload-btn-label" for="${sec}cfile-${i}">Attach New Cover Image</label>
+    <div class="fg span2">
+      <label>Cover Image</label>
+      <div class="img-up">
+        ${b.cover_url ? `<img class="img-prev" id="${sec}cimg-${i}" src="${b.cover_url}" onerror="this.style.display='none'">` : ''}
+        <label class="upload-btn-label" for="${sec}cfile-${i}">Upload Image</label>
         <input type="file" id="${sec}cfile-${i}" accept="image/*" style="display:none" onchange="upCover('${sec}',${i},this)">
         <div class="upload-msg" id="${sec}cmsg-${i}"></div>
       </div>
@@ -583,10 +585,11 @@ function snCardHTML(n, i) {
       <div class="chevron" id="snchev-${i}">▼</div>
     </div>
     <div class="card-body" id="snbody-${i}">
-      <div class="cover-wrap">
-        ${n.cover_url?`<img class="cover-prev" id="sncimg-${i}" src="${n.cover_url}">`:`<div class="cover-prev-ph" id="sncimg-${i}">No Cover</div>`}
-        <div class="cover-controls">
-          <label class="upload-btn-label" for="sncfile-${i}">Attach New Cover Image</label>
+      <div class="fg span2">
+        <label>Cover Image</label>
+        <div class="img-up">
+          ${n.cover_url?`<img class="img-prev" id="sncimg-${i}" src="${n.cover_url}" onerror="this.style.display='none'">` : ''}
+          <label class="upload-btn-label" for="sncfile-${i}">Upload Image</label>
           <input type="file" id="sncfile-${i}" accept="image/*" style="display:none" onchange="upSNCover(${i},this)">
           <div class="upload-msg" id="sncmsg-${i}"></div>
         </div>
@@ -625,10 +628,12 @@ function anthCardHTML(a, i) {
         <div class="fg"><label>Kobo URL</label><input type="url" value="${x(a.kobo_url)}" oninput="anth_set(${i},'kobo_url',this.value);dirty_set('stan')"></div>
         <div class="fg span2">
           <label>Cover Image</label>
-          ${a.cover_url ? `<div style="margin-bottom:8px"><img src="${x(a.cover_url)}" style="max-width:50px;max-height:75px;border-radius:4px;border:1px solid #2a3d57" onerror="this.style.display='none'"></div>` : ''}
-          <label class="upload-btn-label" for="anthcfile-${i}">Attach Cover Image</label>
-          <input type="file" id="anthcfile-${i}" accept="image/*" style="display:none" onchange="upAnthCover(${i},this)">
-          <div class="upload-msg" id="anthcmsg-${i}"></div>
+          <div class="img-up">
+            ${a.cover_url ? `<img class="img-prev" src="${x(a.cover_url)}" onerror="this.style.display='none'">` : ''}
+            <label class="upload-btn-label" for="anthcfile-${i}">Upload Image</label>
+            <input type="file" id="anthcfile-${i}" accept="image/*" style="display:none" onchange="upAnthCover(${i},this)">
+            <div class="upload-msg" id="anthcmsg-${i}"></div>
+          </div>
         </div>
         <div class="fg span2" style="padding-top:4px"><button class="btn btn-sm btn-danger" onclick="delAnth(${i})">Delete</button></div>
       </div>
@@ -650,10 +655,12 @@ function gsCardHTML(b, i) {
         <div class="fg span2"><label>Blurb</label><textarea oninput="gs_set(${i},'blurb',this.value);dirty_set('stan')">${x(b.blurb)}</textarea></div>
         <div class="fg span2">
           <label>Cover Image</label>
-          ${b.cover_url ? `<div style="margin-bottom:8px"><img src="${x(b.cover_url)}" style="max-width:50px;max-height:75px;border-radius:4px;border:1px solid #2a3d57" onerror="this.style.display='none'"></div>` : ''}
-          <label class="upload-btn-label" for="gscfile-${i}">Attach Cover Image</label>
-          <input type="file" id="gscfile-${i}" accept="image/*" style="display:none" onchange="upGSCover(${i},this)">
-          <div class="upload-msg" id="gscmsg-${i}"></div>
+          <div class="img-up">
+            ${b.cover_url ? `<img class="img-prev" src="${x(b.cover_url)}" onerror="this.style.display='none'">` : ''}
+            <label class="upload-btn-label" for="gscfile-${i}">Upload Image</label>
+            <input type="file" id="gscfile-${i}" accept="image/*" style="display:none" onchange="upGSCover(${i},this)">
+            <div class="upload-msg" id="gscmsg-${i}"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -668,10 +675,11 @@ function oopCardHTML(b, i) {
       <div class="chevron" id="oopchev-${i}">▼</div>
     </div>
     <div class="card-body" id="oopbody-${i}">
-      <div class="cover-wrap">
-        ${b.cover_url?`<img class="cover-prev" id="oopcimg-${i}" src="${b.cover_url}">`:`<div class="cover-prev-ph" id="oopcimg-${i}">No Cover</div>`}
-        <div class="cover-controls">
-          <label class="upload-btn-label" for="oopcfile-${i}">Attach Cover Image</label>
+      <div class="fg span2">
+        <label>Cover Image</label>
+        <div class="img-up">
+          ${b.cover_url?`<img class="img-prev" id="oopcimg-${i}" src="${b.cover_url}" onerror="this.style.display='none'">` : ''}
+          <label class="upload-btn-label" for="oopcfile-${i}">Upload Image</label>
           <input type="file" id="oopcfile-${i}" accept="image/*" style="display:none" onchange="upOOPCover(${i},this)">
           <div class="upload-msg" id="oopcmsg-${i}"></div>
         </div>
