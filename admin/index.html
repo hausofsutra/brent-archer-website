@@ -156,6 +156,7 @@ select option{background:#182030}
     <button class="tab-btn" data-tab="rct" onclick="switchTab('rct')">Rain City Tales</button>
     <button class="tab-btn" data-tab="brc" onclick="switchTab('brc')">Black Rock Cult</button>
     <button class="tab-btn" data-tab="stan" onclick="switchTab('stan')">Standalones</button>
+    <button class="tab-btn" data-tab="pages" onclick="switchTab('pages')">Pages &amp; Bio</button>
   </div>
 
   <!-- EVENTS -->
@@ -218,16 +219,90 @@ select option{background:#182030}
       <button class="btn btn-save-fixed" id="savebtn-stan" onclick="saveSection('stan')" disabled>Save Changes</button>
     </div>
   </div>
+  <!-- PAGES & BIO -->
+  <div class="tab-panel" id="panel-pages">
+    <div class="loading" id="load-pages">Loading…</div>
+    <div id="content-pages" style="display:none">
+
+      <div class="subsection">
+        <div class="subsection-label">Headshot &amp; Bio</div>
+        <div class="card">
+          <div class="card-body open">
+            <div class="fg span2">
+              <label>Headshot Photo</label>
+              <div class="img-up">
+                <img class="img-prev" id="pages-headshot-prev" src="" style="border-radius:50%;width:80px;height:80px;object-fit:cover" onerror="this.style.display='none'">
+                <label class="upload-btn-label" for="pages-headshot-file">Upload Image</label>
+                <input type="file" id="pages-headshot-file" accept="image/*" style="display:none" onchange="upHeadshot(this)">
+                <div class="upload-msg" id="pages-headshot-msg"></div>
+              </div>
+            </div>
+            <div class="fg" style="margin-top:14px">
+              <label>Tagline <small style="color:#64748b">(short line under your name)</small></label>
+              <input type="text" id="pages-tagline" oninput="pages_set('bio_tagline',this.value);dirty_set('pages')">
+            </div>
+            <div class="fg" style="margin-top:14px">
+              <label>Biography <small style="color:#64748b">(separate paragraphs with a blank line)</small></label>
+              <textarea id="pages-bio" rows="12" style="font-size:13px;line-height:1.6" oninput="dirty_set('pages')"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-label">Homepage — Featured Book</div>
+        <div class="card">
+          <div class="card-body open">
+            <div class="fg span2">
+              <label>Cover Image</label>
+              <div class="img-up">
+                <img class="img-prev" id="pages-feat-prev" src="" onerror="this.style.display='none'">
+                <label class="upload-btn-label" for="pages-feat-file">Upload Image</label>
+                <input type="file" id="pages-feat-file" accept="image/*" style="display:none" onchange="upFeatCover(this)">
+                <div class="upload-msg" id="pages-feat-msg"></div>
+              </div>
+            </div>
+            <div class="grid2" style="margin-top:14px">
+              <div class="fg"><label>Book Title</label><input type="text" id="pages-feat-title" oninput="pages_hf('title',this.value);dirty_set('pages')"></div>
+              <div class="fg"><label>Series Label <small style="color:#64748b">(e.g. "Rain City Tales — Book 9")</small></label><input type="text" id="pages-feat-series" oninput="pages_hf('series_label',this.value);dirty_set('pages')"></div>
+              <div class="fg"><label>Amazon URL</label><input type="url" id="pages-feat-amazon" oninput="pages_hf('amazon_url',this.value);dirty_set('pages')"></div>
+              <div class="fg"><label>Kobo URL</label><input type="url" id="pages-feat-kobo" oninput="pages_hf('kobo_url',this.value);dirty_set('pages')"></div>
+              <div class="fg span2"><label>Barnes &amp; Noble URL</label><input type="url" id="pages-feat-bn" oninput="pages_hf('bn_url',this.value);dirty_set('pages')"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-label">Homepage — Series Descriptions</div>
+        <div class="card">
+          <div class="card-body open">
+            <div class="fg"><label>Rain City Tales</label><textarea id="pages-rct-desc" rows="2" oninput="pages_set('series_rct_desc',this.value);dirty_set('pages')"></textarea></div>
+            <div class="fg"><label>Black Rock Cult</label><textarea id="pages-brc-desc" rows="2" oninput="pages_set('series_brc_desc',this.value);dirty_set('pages')"></textarea></div>
+            <div class="fg"><label>Standalones &amp; More</label><textarea id="pages-stan-desc" rows="2" oninput="pages_set('series_stan_desc',this.value);dirty_set('pages')"></textarea></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="save-bar">
+      <div class="save-msg" id="msg-pages"></div>
+      <button class="btn btn-save-fixed" id="savebtn-pages" onclick="saveSection('pages')" disabled>Save Changes</button>
+    </div>
+  </div>
+
 </div>
 
 <script>
 const REPO = 'hausofsutra/brent-archer-website';
+// site-content.json path added to PATHS below
 const BRANCH = 'main';
 const PATHS = {
   events: 'data/events.json',
   rct:    'data/rain-city-tales.json',
   brc:    'data/black-rock-cult.json',
-  stan:   'data/standalones.json'
+  stan:   'data/standalones.json',
+  pages:  'data/site-content.json'
 };
 
 let tok = '';
@@ -274,7 +349,7 @@ if (saved) {
 function launchApp() {
   document.getElementById('login-screen').style.display = 'none';
   document.getElementById('app').style.display = 'block';
-  ['events','rct','brc','stan'].forEach(loadSection);
+  ['events','rct','brc','stan','pages'].forEach(loadSection);
 }
 
 function authH() {
@@ -367,6 +442,7 @@ function renderSection(sec) {
   else if (sec === 'rct') renderBookList('rct', store.rct.content.books);
   else if (sec === 'brc') renderBookList('brc', store.brc.content.books);
   else if (sec === 'stan') renderStandalones();
+  else if (sec === 'pages') renderPages();
 }
 
 // ── EVENTS ───────────────────────────────────────────
@@ -783,6 +859,67 @@ function delAnth(i) {
   dirty_set('stan'); renderStandalones();
 }
 
+// ── PAGES & BIO ───────────────────────────────────────
+
+function renderPages() {
+  const d = store.pages.content;
+  // Headshot
+  const hs = document.getElementById('pages-headshot-prev');
+  if (hs && d.headshot_url) { hs.src = d.headshot_url; hs.style.display = 'block'; }
+  // Tagline
+  const tl = document.getElementById('pages-tagline');
+  if (tl) tl.value = d.bio_tagline || '';
+  // Bio paragraphs — join with double newline for editing
+  const bio = document.getElementById('pages-bio');
+  if (bio) bio.value = (d.bio_paragraphs || []).join('\n\n');
+  // Featured book
+  const hf = d.hero_featured || {};
+  const fp = document.getElementById('pages-feat-prev');
+  if (fp && hf.image_url) { fp.src = hf.image_url; fp.style.display = 'block'; }
+  const fi = { title:'pages-feat-title', series_label:'pages-feat-series', amazon_url:'pages-feat-amazon', kobo_url:'pages-feat-kobo', bn_url:'pages-feat-bn' };
+  Object.keys(fi).forEach(k => { const el = document.getElementById(fi[k]); if (el) el.value = hf[k] || ''; });
+  // Series descs
+  const sd = { series_rct_desc:'pages-rct-desc', series_brc_desc:'pages-brc-desc', series_stan_desc:'pages-stan-desc' };
+  Object.keys(sd).forEach(k => { const el = document.getElementById(sd[k]); if (el) el.value = d[k] || ''; });
+}
+
+function pages_set(key, val) {
+  store.pages.content[key] = val;
+}
+
+function pages_hf(key, val) {
+  if (!store.pages.content.hero_featured) store.pages.content.hero_featured = {};
+  store.pages.content.hero_featured[key] = val;
+}
+
+function pages_bio_save() {
+  const bio = document.getElementById('pages-bio');
+  if (!bio) return;
+  store.pages.content.bio_paragraphs = bio.value.split(/\n\n+/).map(p => p.trim()).filter(Boolean);
+}
+
+async function upHeadshot(inp) {
+  if (!inp.files[0]) return;
+  try {
+    const url = await uploadImg(inp.files[0], document.getElementById('pages-headshot-msg'));
+    store.pages.content.headshot_url = url;
+    const prev = document.getElementById('pages-headshot-prev');
+    if (prev) { prev.src = url; prev.style.display = 'block'; }
+    dirty_set('pages');
+  } catch {}
+}
+
+async function upFeatCover(inp) {
+  if (!inp.files[0]) return;
+  try {
+    const url = await uploadImg(inp.files[0], document.getElementById('pages-feat-msg'));
+    pages_hf('image_url', url);
+    const prev = document.getElementById('pages-feat-prev');
+    if (prev) { prev.src = url; prev.style.display = 'block'; }
+    dirty_set('pages');
+  } catch {}
+}
+
 // ── SAVE ─────────────────────────────────────────────
 
 function dirty_set(sec) {
@@ -791,6 +928,7 @@ function dirty_set(sec) {
 }
 
 async function saveSection(sec) {
+  if (sec === 'pages') pages_bio_save();
   const btn = document.getElementById(`savebtn-${sec}`);
   const msg = document.getElementById(`msg-${sec}`);
   btn.disabled = true; btn.textContent = 'Saving…';

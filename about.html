@@ -81,7 +81,7 @@
       <div class="container">
         <span class="label">The Author</span>
         <h1>Brent Archer</h1>
-        <p class="lead">Pacific Northwest storyteller. #ownvoices. Incurable traveler.</p>
+        <p class="lead" id="about-tagline">Pacific Northwest storyteller. #ownvoices. Incurable traveler.</p>
       </div>
     </div>
 
@@ -92,8 +92,8 @@
 
           <!-- Sidebar -->
           <aside class="about-sidebar">
-            <!-- TODO: Replace with locally hosted headshot -->
             <img
+              id="about-headshot"
               src="https://brentarcher.net/wp-content/uploads/2014/07/1O6A0112.jpg"
               alt="Brent Archer, author"
               class="about-headshot"
@@ -135,6 +135,7 @@
             <div class="divider"></div>
             <h2>About Brent</h2>
 
+            <div id="about-bio-paras">
             <p>
               Brent Archer is an #ownvoices gay contemporary romance writer based in the Pacific Northwest. His work centers on stories of redemption, second chances, and the messy, beautiful complexity of love between men — written from the inside out, with authenticity at its core.
             </p>
@@ -154,6 +155,7 @@
             <p>
               When he's not writing or plotting his next adventure, Brent works at a local wine shop — which he cheerfully describes as <em>"research for that next writing project."</em>
             </p>
+            </div>
 
             <div class="divider" style="margin-top:var(--sp-xl)"></div>
             <h3 style="margin-bottom:var(--sp-md)">Press &amp; Features</h3>
@@ -248,6 +250,17 @@
   </footer>
 
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    fetch('/data/site-content.json').then(function(r){return r.json();}).then(function(d){
+      var el;
+      if(d.headshot_url){el=document.getElementById('about-headshot');if(el)el.src=d.headshot_url;}
+      if(d.bio_tagline){el=document.getElementById('about-tagline');if(el)el.textContent=d.bio_tagline;}
+      if(d.bio_paragraphs&&d.bio_paragraphs.length){
+        el=document.getElementById('about-bio-paras');
+        if(el)el.innerHTML=d.bio_paragraphs.map(function(p){return'<p>'+p+'</p>';}).join('');
+      }
+    }).catch(function(){});
+  </script>
   <script src="js/main.js"></script>
 </body>
 </html>

@@ -115,6 +115,7 @@
           <!-- TODO: Replace with locally hosted image -->
           <div class="hero-book-wrap">
             <img
+              id="hero-feat-img"
               src="https://brentarcher.net/wp-content/uploads/2026/11/Hiding-Hayden-Large-scaled.jpg"
               alt="Hiding Hayden by Brent Archer — Black Rock Cult Series Book 2"
               loading="eager"
@@ -126,12 +127,12 @@
             </div>
           </div>
           <div class="hero-book-info">
-            <p class="book-series-label">Black Rock Cult Series &mdash; Book 2</p>
-            <h3>Hiding Hayden</h3>
+            <p class="book-series-label" id="hero-feat-series">Black Rock Cult Series &mdash; Book 2</p>
+            <h3 id="hero-feat-title">Hiding Hayden</h3>
             <div class="hero-book-links">
-              <a href="https://www.amazon.com/dp/B0HPQPHNHQ" class="btn btn-sm btn-primary" target="_blank" rel="noopener">Amazon</a>
-              <a href="https://www.kobo.com/us/en/ebook/hiding-hayden" class="btn btn-sm btn-outline" target="_blank" rel="noopener">Kobo</a>
-              <a href="https://www.barnesandnoble.com/w/hiding-hayden-brent-archer/1151846129" class="btn btn-sm btn-ghost" target="_blank" rel="noopener">B&amp;N</a>
+              <a id="hero-feat-amazon" href="https://www.amazon.com/dp/B0HPQPHNHQ" class="btn btn-sm btn-primary" target="_blank" rel="noopener">Amazon</a>
+              <a id="hero-feat-kobo" href="https://www.kobo.com/us/en/ebook/hiding-hayden" class="btn btn-sm btn-outline" target="_blank" rel="noopener">Kobo</a>
+              <a id="hero-feat-bn" href="https://www.barnesandnoble.com/w/hiding-hayden-brent-archer/1151846129" class="btn btn-sm btn-ghost" target="_blank" rel="noopener">B&amp;N</a>
             </div>
           </div>
         </div>
@@ -157,7 +158,7 @@
             <div class="series-card-body">
               <p class="series-card-count">9 Books &nbsp;&middot;&nbsp; Contemporary Romance</p>
               <h3 class="series-card-title">Rain City Tales</h3>
-              <p class="series-card-desc">Interconnected stories set in Seattle's rain-soaked streets — love, redemption, and second chances for men who deserve them most.</p>
+              <p class="series-card-desc" id="series-rct-desc">Interconnected stories set in Seattle's rain-soaked streets — love, redemption, and second chances for men who deserve them most.</p>
               <span class="btn btn-outline btn-sm">Explore Series</span>
             </div>
           </a>
@@ -168,7 +169,7 @@
             <div class="series-card-body">
               <p class="series-card-count">2 Books &nbsp;&middot;&nbsp; Romantic Suspense</p>
               <h3 class="series-card-title">Black Rock Cult</h3>
-              <p class="series-card-desc">In the small Wisconsin town of Le Rocheux, dangerous secrets lie buried — and love blooms in the most perilous places.</p>
+              <p class="series-card-desc" id="series-brc-desc">In the small Wisconsin town of Le Rocheux, dangerous secrets lie buried — and love blooms in the most perilous places.</p>
               <span class="btn btn-outline btn-sm">Explore Series</span>
             </div>
           </a>
@@ -179,7 +180,7 @@
             <div class="series-card-body">
               <p class="series-card-count">Standalones &nbsp;&middot;&nbsp; Anthologies</p>
               <h3 class="series-card-title">Standalones &amp; More</h3>
-              <p class="series-card-desc">From beekeeper throuples to masquerade balls — Brent's standalone novels and anthology contributions deliver the unexpected.</p>
+              <p class="series-card-desc" id="series-stan-desc">From beekeeper throuples to masquerade balls — Brent's standalone novels and anthology contributions deliver the unexpected.</p>
               <span class="btn btn-outline btn-sm">Explore Books</span>
             </div>
           </a>
@@ -193,8 +194,8 @@
       <div class="container">
         <div class="about-teaser">
           <div class="about-teaser-photo">
-            <!-- TODO: Replace with locally hosted headshot -->
             <img
+              id="teaser-headshot"
               src="https://brentarcher.net/wp-content/uploads/2014/07/1O6A0112.jpg"
               alt="Author Brent Archer"
               loading="lazy"
@@ -305,6 +306,24 @@
   </footer>
 
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    fetch('/data/site-content.json').then(function(r){return r.json();}).then(function(d){
+      var el;
+      if(d.headshot_url){el=document.getElementById('teaser-headshot');if(el)el.src=d.headshot_url;}
+      if(d.hero_featured){
+        var hf=d.hero_featured;
+        el=document.getElementById('hero-feat-img');if(el&&hf.image_url)el.src=hf.image_url;
+        el=document.getElementById('hero-feat-title');if(el&&hf.title)el.textContent=hf.title;
+        el=document.getElementById('hero-feat-series');if(el&&hf.series_label)el.textContent=hf.series_label;
+        el=document.getElementById('hero-feat-amazon');if(el&&hf.amazon_url)el.href=hf.amazon_url;
+        el=document.getElementById('hero-feat-kobo');if(el&&hf.kobo_url)el.href=hf.kobo_url;
+        el=document.getElementById('hero-feat-bn');if(el&&hf.bn_url)el.href=hf.bn_url;
+      }
+      if(d.series_rct_desc){el=document.getElementById('series-rct-desc');if(el)el.textContent=d.series_rct_desc;}
+      if(d.series_brc_desc){el=document.getElementById('series-brc-desc');if(el)el.textContent=d.series_brc_desc;}
+      if(d.series_stan_desc){el=document.getElementById('series-stan-desc');if(el)el.textContent=d.series_stan_desc;}
+    }).catch(function(){});
+  </script>
   <script src="js/main.js"></script>
 </body>
 </html>
