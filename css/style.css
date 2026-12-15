@@ -249,9 +249,8 @@ p { max-width: 68ch; }
 }
 
 .badge-dark {
-  background: rgba(255,255,255,.08);
-  color: var(--color-text-muted);
-  border: 1px solid var(--color-border);
+  background: var(--color-gold);
+  color: #fff;
 }
 
 /* =====================
