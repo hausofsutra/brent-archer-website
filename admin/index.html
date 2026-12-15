@@ -157,6 +157,7 @@ select option{background:#182030}
     <button class="tab-btn" data-tab="brc" onclick="switchTab('brc')">Black Rock Cult</button>
     <button class="tab-btn" data-tab="stan" onclick="switchTab('stan')">Standalones</button>
     <button class="tab-btn" data-tab="pages" onclick="switchTab('pages')">Pages &amp; Bio</button>
+    <button class="tab-btn" data-tab="connect" onclick="switchTab('connect')">Connect</button>
   </div>
 
   <!-- EVENTS -->
@@ -288,6 +289,48 @@ select option{background:#182030}
     <div class="save-bar">
       <div class="save-msg" id="msg-pages"></div>
       <button class="btn btn-save-fixed" id="savebtn-pages" onclick="saveSection('pages')" disabled>Save Changes</button>
+    </div>
+  </div>
+
+  <!-- CONNECT -->
+  <div class="tab-panel" id="panel-connect">
+    <div id="content-connect">
+      <div class="section-header">
+        <div class="section-title">Connect Page</div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-label">Social Media Links</div>
+        <div class="grid2">
+          <div class="fg"><label>Instagram URL</label><input type="url" id="conn-instagram" oninput="conn_set('social_instagram',this.value)"></div>
+          <div class="fg"><label>Facebook URL</label><input type="url" id="conn-facebook" oninput="conn_set('social_facebook',this.value)"></div>
+          <div class="fg"><label>Bluesky URL</label><input type="url" id="conn-bluesky" oninput="conn_set('social_bluesky',this.value)"></div>
+          <div class="fg"><label>Goodreads URL</label><input type="url" id="conn-goodreads" oninput="conn_set('social_goodreads',this.value)"></div>
+          <div class="fg"><label>QueeRomanceInk URL</label><input type="url" id="conn-qri" oninput="conn_set('social_qri',this.value)"></div>
+          <div class="fg"><label>Bibliopride URL</label><input type="url" id="conn-bibliopride" oninput="conn_set('social_bibliopride',this.value)"></div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-label">Book Retailer Links</div>
+        <div class="grid2">
+          <div class="fg"><label>Amazon Author Page URL</label><input type="url" id="conn-amazon" oninput="conn_set('retailer_amazon',this.value)"></div>
+          <div class="fg"><label>Kobo URL</label><input type="url" id="conn-kobo" oninput="conn_set('retailer_kobo',this.value)"></div>
+          <div class="fg"><label>Barnes &amp; Noble URL</label><input type="url" id="conn-bn" oninput="conn_set('retailer_bn',this.value)"></div>
+          <div class="fg"><label>Apple Books URL</label><input type="url" id="conn-apple" oninput="conn_set('retailer_apple',this.value)"></div>
+          <div class="fg span2"><label>Smashwords URL</label><input type="url" id="conn-smashwords" oninput="conn_set('retailer_smashwords',this.value)"></div>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-label">Contact Section Text</div>
+        <div class="fg"><label>Intro Paragraph</label><textarea id="conn-intro" rows="3" oninput="conn_set('contact_intro',this.value)"></textarea></div>
+        <div class="fg"><label>Response Time Note <small style="color:#64748b">(shown below the contact form)</small></label><input type="text" id="conn-response" oninput="conn_set('contact_response',this.value)"></div>
+      </div>
+    </div>
+    <div class="save-bar">
+      <div class="save-msg" id="msg-connect"></div>
+      <button class="btn btn-save-fixed" id="savebtn-connect" onclick="saveConnect()" disabled>Save Changes</button>
     </div>
   </div>
 
@@ -433,6 +476,7 @@ async function loadSection(sec) {
 function switchTab(sec) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === sec));
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${sec}`));
+  if (sec === 'connect' && store.pages) renderConnect();
 }
 
 // ── RENDER DISPATCH ───────────────────────────────────
@@ -442,7 +486,8 @@ function renderSection(sec) {
   else if (sec === 'rct') renderBookList('rct', store.rct.content.books);
   else if (sec === 'brc') renderBookList('brc', store.brc.content.books);
   else if (sec === 'stan') renderStandalones();
-  else if (sec === 'pages') renderPages();
+  else if (sec === 'pages') { renderPages(); renderConnect(); }
+  else if (sec === 'connect') renderConnect();
 }
 
 // ── EVENTS ───────────────────────────────────────────
@@ -919,6 +964,59 @@ async function upFeatCover(inp) {
     if (prev) { prev.src = url; prev.style.display = 'block'; }
     dirty_set('pages');
   } catch {}
+}
+
+// ── CONNECT PAGE ─────────────────────────────────────
+
+function renderConnect() {
+  if (!store.pages) return;
+  const d = store.pages.content;
+  const map = {
+    'conn-instagram':  'social_instagram',
+    'conn-facebook':   'social_facebook',
+    'conn-bluesky':    'social_bluesky',
+    'conn-goodreads':  'social_goodreads',
+    'conn-qri':        'social_qri',
+    'conn-bibliopride':'social_bibliopride',
+    'conn-amazon':     'retailer_amazon',
+    'conn-kobo':       'retailer_kobo',
+    'conn-bn':         'retailer_bn',
+    'conn-apple':      'retailer_apple',
+    'conn-smashwords': 'retailer_smashwords',
+    'conn-intro':      'contact_intro',
+    'conn-response':   'contact_response'
+  };
+  Object.keys(map).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = d[map[id]] || '';
+  });
+}
+
+function conn_set(key, val) {
+  if (!store.pages) return;
+  store.pages.content[key] = val;
+  dirty['pages'] = true;
+  document.getElementById('savebtn-connect').disabled = false;
+}
+
+async function saveConnect() {
+  pages_bio_save();
+  const btn = document.getElementById('savebtn-connect');
+  const msg = document.getElementById('msg-connect');
+  btn.disabled = true; btn.textContent = 'Saving…';
+  msg.className = 'save-msg go'; msg.textContent = 'Saving…';
+  try {
+    const res = await ghPut(PATHS['pages'], store.pages.content, store.pages.sha, 'Update connect page via site manager');
+    store.pages.sha = res.content.sha;
+    dirty['pages'] = false;
+    document.getElementById('savebtn-pages').disabled = true;
+    btn.textContent = 'Save Changes';
+    msg.className = 'save-msg ok'; msg.textContent = 'Saved!';
+    setTimeout(() => { msg.textContent = ''; msg.className = 'save-msg'; }, 3000);
+  } catch(e) {
+    btn.disabled = false; btn.textContent = 'Save Changes';
+    msg.className = 'save-msg err'; msg.textContent = `Error: ${e.message}`;
+  }
 }
 
 // ── SAVE ─────────────────────────────────────────────
