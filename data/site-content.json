@@ -1,24 +1,24 @@
 {
-  "headshot_url": "https://brentarcher.net/wp-content/uploads/2014/07/1O6A0112.jpg",
+  "headshot_url": "/images/uploads/1797974581704-1o6a0113---2mp.jpg",
   "bio_tagline": "Pacific Northwest writer. Wine shop regular. Incurable traveler.",
   "bio_paragraphs": [
-    "Brent Archer is an #ownvoices gay contemporary romance writer based in the Pacific Northwest. His work centers on stories of redemption, second chances, and the messy, beautiful complexity of love between men — written from the inside out, with authenticity at its core.",
-    "Born in Spokane, Washington, Brent's path to writing was anything but straight. He initially pursued electrical engineering at the University of Washington before shifting to International Studies with a history minor — a detour that gave him a global perspective that shows up richly in his fiction. He later earned a Certificate in Museum Studies and a Certificate in Accounting, eventually becoming a Financial Controller for a nonprofit arts organization.",
-    "Though he had written throughout his life, Brent didn't pursue publication until 2012, when his cousin and bestselling author Delilah Devlin encouraged him to submit work. His very first story, \"Dear Bryan,\" sold immediately. With the support of Devlin, fellow writer cousin Elle James, and his husband, Brent launched a writing career that has since grown to include two beloved series, a standalone novel, and contributions to multiple award-winning anthologies.",
-    "He writes contemporary fiction about men and relationships, finding inspiration during his extensive travels across continents, across U.S. states, and across the experiences that make us human. His books have been published through House of Erotica and Cleis Press, and he currently self-publishes through Amazon and Kobo.",
+    "Brent Archer is an #ownvoices gay contemporary romance writer based in the Pacific Northwest. His work centers on stories of redemption, second chances, and the messy, beautiful complexity of love between men written from a gay man's perspective with authenticity at its core.",
+    "Born in Spokane, Washington, Brent's path to writing was anything but straight. He initially pursued electrical engineering at the University of Washington before shifting to International Studies with a history minor, a decision that gave him a global perspective and a curiosity about other cultures and places. He later earned a Certificate in Museum Studies, then reinvented himself to earn a degree in Accounting and eventually become a Financial Controller for a nonprofit arts organization.",
+    "Though he had written throughout his life, Brent didn't pursue publication until 2012, when his cousin and bestselling romance author Delilah Devlin encouraged him to submit work. His very first story, \"Dear Bryan,\" sold immediately. With the support of Devlin, best-selling romance writer cousin Elle James, and his husband, Brent launched a writing career that has since grown to include two beloved series, a standalone novel, and contributions to multiple anthologies.",
+    "He writes contemporary fiction about men and relationships, finding inspiration during his extensive travels across continents, across U.S. states, and across the experiences that make us human. His books have been published through MuseItHot, House of Erotica, and Cleis Press, and he currently self-publishes through Amazon and Kobo.",
     "When he's not writing or plotting his next adventure, Brent works at a local wine shop which he cheerfully describes as \"research for that next writing project.\""
   ],
   "hero_featured": {
     "title": "Hiding Hayden",
     "series_label": "Black Rock Cult Series — Book 2",
-    "image_url": "https://brentarcher.net/wp-content/uploads/2026/11/Hiding-Hayden-Large-scaled.jpg",
+    "image_url": "/images/uploads/1797974866069-hiding-hayden-large.jpg",
     "amazon_url": "https://www.amazon.com/dp/B0HPQPHNHQ",
     "kobo_url": "https://www.kobo.com/us/en/ebook/hiding-hayden",
     "bn_url": "https://www.barnesandnoble.com/w/hiding-hayden-brent-archer/1151846129"
   },
   "series_rct_desc": "Interconnected stories set in Seattle's rain-soaked streets — love, redemption, and second chances for men who deserve them most.",
-  "series_brc_desc": "In the small Wisconsin town of Le Rocheux, dangerous secrets lie buried — and love blooms in the most perilous places.",
-  "series_stan_desc": "From beekeeper throuples to masquerade balls — Brent's standalone novels and anthology contributions deliver the unexpected.",
+  "series_brc_desc": "In the small Wisconsin town of Le Rocheux, dangerous secrets lie buried and a cult infiltrates everyday life, but love blooms and thrives in the most perilous places.",
+  "series_stan_desc": "From beekeeper throuples to masquerade balls, Brent's standalone novels and anthology contributions deliver the unexpected but always guaranteeing love and happily-ever-afters.",
   "social_instagram": "https://www.instagram.com/brent_archer_writer/",
   "social_facebook": "https://www.facebook.com/brent.archerauthor",
   "social_bluesky": "https://brentarcherauthor.bsky.social",
@@ -39,17 +39,32 @@
   "quick_fact_education": "BA, University of Washington",
   "quick_fact_books_published": "12+ novels & stories",
   "press_items": [
-    {"name": "Stonewall News", "desc": "Featured author coverage of Brent Archer's work and #ownvoices perspective in gay romance fiction."},
-    {"name": "Delilah Devlin's Guest Blog", "desc": "Guest posts on the platform of his cousin and mentor, bestselling romance author Delilah Devlin."},
-    {"name": "QueeRomanceInk", "desc": "Featured author on the premier queer romance discovery platform."},
-    {"name": "Bibliopride", "desc": "Featured in LGBTQ+ book community platform dedicated to queer literature."},
-    {"name": "House of Erotica & Cleis Press", "desc": "Published short fiction in multiple award-winning anthologies including Gym Boys, Men of the Manor, Homeboys, and more."}
+    {
+      "name": "Stonewall News",
+      "desc": "Featured author coverage of Brent Archer's work and #ownvoices perspective in gay romance fiction."
+    },
+    {
+      "name": "Delilah Devlin's Guest Blog",
+      "desc": "Guest posts on the platform of his cousin and mentor, bestselling romance author Delilah Devlin."
+    },
+    {
+      "name": "QueeRomanceInk",
+      "desc": "Featured author on the premier queer romance discovery platform."
+    },
+    {
+      "name": "Bibliopride",
+      "desc": "Featured in LGBTQ+ book community platform dedicated to queer literature."
+    },
+    {
+      "name": "House of Erotica & Cleis Press",
+      "desc": "Published short fiction in multiple award-winning anthologies including Gym Boys, Men of the Manor, Homeboys, and more."
+    }
   ],
-  "home_hero_eyebrow": "#ownvoices Gay Contemporary Romance",
+  "home_hero_eyebrow": "#ownvoices Gay Contemporary Romance and Romantic Suspense",
   "home_hero_title": "Stories of Hot Men and the Men Who Love Them",
-  "home_hero_desc": "Pacific Northwest author Brent Archer writes gay romance novels centered on redemption, second chances, and deeply human connections — with plenty of steam along the way.",
-  "home_teaser_para1": "Brent Archer is an #ownvoices gay contemporary romance writer based in the Pacific Northwest. His work weaves together stories of redemption, second chances, and deeply human love — written from lived experience, seasoned by travel across continents, and yes, probably a glass of something nice from the shop.",
-  "home_teaser_para2": "Featured in Stonewall News and published through House of Erotica and Cleis Press, Brent began his writing journey in 2012 at the encouragement of his cousin, bestselling author Delilah Devlin.",
+  "home_hero_desc": "Pacific Northwest author Brent Archer writes gay romance novels centered on redemption, second chances, and our deeply human connections with plenty of steam along the way.",
+  "home_teaser_para1": "Brent Archer is an #ownvoices gay contemporary romance writer based in the Pacific Northwest. His work weaves together stories of redemption, second chances, and deeply human love written from lived experience, seasoned by travel across continents, and yes, probably a glass of something nice from the wine shop.",
+  "home_teaser_para2": "Featured in Stonewall News and published through MuseItHot, House of Erotica, and Cleis Press, Brent began his writing journey in 2012 at the encouragement of his cousins, bestselling romance authors Delilah Devlin and Elle James with the unending encouragement of his husband.",
   "rct_hero_lead": "Nine interconnected stories of men finding love, redemption, and second chances in Seattle's rain-soaked streets.",
   "rct_hero_body": "From a police officer who must choose between fear and love, to a fireman returning home to find his heart in an unexpected place — the Rain City Tales series follows a cast of real, flawed, deeply human men navigating the full spectrum of romance, desire, and reinvention.",
   "rct_amazon_url": "https://www.amazon.com/s?k=rain+city+tales+brent+archer",
