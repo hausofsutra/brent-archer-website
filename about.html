@@ -263,7 +263,10 @@
       Object.keys(qfMap).forEach(function(k){if(d[k]){el=document.getElementById(qfMap[k]);if(el)el.textContent=d[k];}});
       if(d.press_items&&d.press_items.length){
         el=document.getElementById('press-list');
-        if(el)el.innerHTML=d.press_items.map(function(p){return'<div class="press-item"><strong>'+p.name+'</strong> '+p.desc+'</div>';}).join('');
+        if(el)el.innerHTML=d.press_items.map(function(p){
+          var nameHtml=p.url?'<a href="'+p.url+'" target="_blank" rel="noopener" style="color:var(--color-gold)">'+p.name+'</a>':'<strong>'+p.name+'</strong>';
+          return'<div class="press-item">'+nameHtml+' '+p.desc+'</div>';
+        }).join('');
       }
     }).catch(function(){});
   </script>

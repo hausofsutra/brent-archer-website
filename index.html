@@ -153,7 +153,7 @@
         <div class="series-grid">
 
           <a href="rain-city-tales.html" class="series-card" aria-label="Rain City Tales series — 9 books">
-            <div class="series-card-bg" style="background-image:url('https://brentarcher.net/wp-content/uploads/2024/05/Blaze-of-Cortez-Large-Updated-scaled.jpg')"></div>
+            <div id="series-rct-bg" class="series-card-bg" style="background-image:url('https://brentarcher.net/wp-content/uploads/2024/05/Blaze-of-Cortez-Large-Updated-scaled.jpg')"></div>
             <div class="series-card-overlay"></div>
             <div class="series-card-body">
               <p class="series-card-count">9 Books &nbsp;&middot;&nbsp; Contemporary Romance</p>
@@ -164,7 +164,7 @@
           </a>
 
           <a href="black-rock-cult.html" class="series-card" aria-label="Black Rock Cult series — 2 books">
-            <div class="series-card-bg" style="background-image:url('https://brentarcher.net/wp-content/uploads/2026/11/Hiding-Hayden-Large-scaled.jpg')"></div>
+            <div id="series-brc-bg" class="series-card-bg" style="background-image:url('https://brentarcher.net/wp-content/uploads/2026/11/Hiding-Hayden-Large-scaled.jpg')"></div>
             <div class="series-card-overlay"></div>
             <div class="series-card-body">
               <p class="series-card-count">2 Books &nbsp;&middot;&nbsp; Romantic Suspense</p>
@@ -175,7 +175,7 @@
           </a>
 
           <a href="standalones.html" class="series-card" aria-label="Standalone novels and anthologies">
-            <div class="series-card-bg" style="background-image:url('https://brentarcher.net/wp-content/uploads/2026/01/HERO_Throuple-Honey_eBook_1600x2560.jpg')"></div>
+            <div id="series-stan-bg" class="series-card-bg" style="background-image:url('https://brentarcher.net/wp-content/uploads/2026/01/HERO_Throuple-Honey_eBook_1600x2560.jpg')"></div>
             <div class="series-card-overlay"></div>
             <div class="series-card-body">
               <p class="series-card-count">Standalones &nbsp;&middot;&nbsp; Anthologies</p>
@@ -322,6 +322,9 @@
       if(d.series_rct_desc){el=document.getElementById('series-rct-desc');if(el)el.textContent=d.series_rct_desc;}
       if(d.series_brc_desc){el=document.getElementById('series-brc-desc');if(el)el.textContent=d.series_brc_desc;}
       if(d.series_stan_desc){el=document.getElementById('series-stan-desc');if(el)el.textContent=d.series_stan_desc;}
+      if(d.series_rct_img){el=document.getElementById('series-rct-bg');if(el)el.style.backgroundImage="url('"+d.series_rct_img+"')";}
+      if(d.series_brc_img){el=document.getElementById('series-brc-bg');if(el)el.style.backgroundImage="url('"+d.series_brc_img+"')";}
+      if(d.series_stan_img){el=document.getElementById('series-stan-bg');if(el)el.style.backgroundImage="url('"+d.series_stan_img+"')";}
       if(d.home_hero_eyebrow){el=document.getElementById('hero-eyebrow');if(el)el.textContent=d.home_hero_eyebrow;}
       if(d.home_hero_title){el=document.getElementById('hero-title');if(el)el.textContent=d.home_hero_title;}
       if(d.home_hero_desc){el=document.getElementById('hero-desc');if(el)el.textContent=d.home_hero_desc;}

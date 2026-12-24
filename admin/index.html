@@ -275,12 +275,40 @@ select option{background:#182030}
       </div>
 
       <div class="subsection">
-        <div class="subsection-label">Homepage — Series Descriptions</div>
+        <div class="subsection-label">Homepage — Series Cards</div>
         <div class="card">
           <div class="card-body open">
-            <div class="fg"><label>Rain City Tales</label><textarea id="pages-rct-desc" rows="2" oninput="pages_set('series_rct_desc',this.value);dirty_set('pages')"></textarea></div>
-            <div class="fg"><label>Black Rock Cult</label><textarea id="pages-brc-desc" rows="2" oninput="pages_set('series_brc_desc',this.value);dirty_set('pages')"></textarea></div>
-            <div class="fg"><label>Standalones &amp; More</label><textarea id="pages-stan-desc" rows="2" oninput="pages_set('series_stan_desc',this.value);dirty_set('pages')"></textarea></div>
+            <p style="font-size:12px;color:#64748b;margin-bottom:14px">Each series card has a background image and a description shown on the homepage.</p>
+
+            <div class="fg"><label>Rain City Tales — Background Image</label>
+              <div class="img-up">
+                <img class="img-prev" id="pages-rct-img-prev" src="" onerror="this.style.display='none'">
+                <label class="upload-btn-label" for="pages-rct-img-file">Upload Image</label>
+                <input type="file" id="pages-rct-img-file" accept="image/*" style="display:none" onchange="upSeriesImg('series_rct_img','pages-rct-img-prev',this)">
+                <div class="upload-msg" id="pages-rct-img-msg"></div>
+              </div>
+            </div>
+            <div class="fg"><label>Rain City Tales — Description</label><textarea id="pages-rct-desc" rows="2" oninput="pages_set('series_rct_desc',this.value);dirty_set('pages')"></textarea></div>
+
+            <div class="fg" style="margin-top:14px"><label>Black Rock Cult — Background Image</label>
+              <div class="img-up">
+                <img class="img-prev" id="pages-brc-img-prev" src="" onerror="this.style.display='none'">
+                <label class="upload-btn-label" for="pages-brc-img-file">Upload Image</label>
+                <input type="file" id="pages-brc-img-file" accept="image/*" style="display:none" onchange="upSeriesImg('series_brc_img','pages-brc-img-prev',this)">
+                <div class="upload-msg" id="pages-brc-img-msg"></div>
+              </div>
+            </div>
+            <div class="fg"><label>Black Rock Cult — Description</label><textarea id="pages-brc-desc" rows="2" oninput="pages_set('series_brc_desc',this.value);dirty_set('pages')"></textarea></div>
+
+            <div class="fg" style="margin-top:14px"><label>Standalones &amp; More — Background Image</label>
+              <div class="img-up">
+                <img class="img-prev" id="pages-stan-img-prev" src="" onerror="this.style.display='none'">
+                <label class="upload-btn-label" for="pages-stan-img-file">Upload Image</label>
+                <input type="file" id="pages-stan-img-file" accept="image/*" style="display:none" onchange="upSeriesImg('series_stan_img','pages-stan-img-prev',this)">
+                <div class="upload-msg" id="pages-stan-img-msg"></div>
+              </div>
+            </div>
+            <div class="fg"><label>Standalones &amp; More — Description</label><textarea id="pages-stan-desc" rows="2" oninput="pages_set('series_stan_desc',this.value);dirty_set('pages')"></textarea></div>
           </div>
         </div>
       </div>
@@ -998,9 +1026,11 @@ function renderPages() {
   if (fp && hf.image_url) { fp.src = hf.image_url; fp.style.display = 'block'; }
   const fi = { title:'pages-feat-title', series_label:'pages-feat-series', amazon_url:'pages-feat-amazon', kobo_url:'pages-feat-kobo', bn_url:'pages-feat-bn' };
   Object.keys(fi).forEach(k => { const el = document.getElementById(fi[k]); if (el) el.value = hf[k] || ''; });
-  // Series descs
+  // Series descs + images
   const sd = { series_rct_desc:'pages-rct-desc', series_brc_desc:'pages-brc-desc', series_stan_desc:'pages-stan-desc' };
   Object.keys(sd).forEach(k => { const el = document.getElementById(sd[k]); if (el) el.value = d[k] || ''; });
+  const si = { series_rct_img:'pages-rct-img-prev', series_brc_img:'pages-brc-img-prev', series_stan_img:'pages-stan-img-prev' };
+  Object.keys(si).forEach(k => { const el = document.getElementById(si[k]); if (el && d[k]) { el.src = d[k]; el.style.display = 'block'; } });
   // Homepage text
   const ht = { home_hero_eyebrow:'pages-hero-eyebrow', home_hero_title:'pages-hero-title', home_hero_desc:'pages-hero-desc', home_teaser_para1:'pages-teaser-p1', home_teaser_para2:'pages-teaser-p2' };
   Object.keys(ht).forEach(k => { const el = document.getElementById(ht[k]); if (el) el.value = d[k] || ''; });
@@ -1030,6 +1060,7 @@ function pressItemHTML(item, i) {
     </div>
     <div class="card-body" id="pib-${i}">
       <div class="fg"><label>Publication / Platform Name</label><input type="text" value="${x(item.name)}" oninput="pi_set(${i},'name',this.value);document.querySelector('#pic-${i} .card-name').textContent=this.value||'Untitled';dirty_set('pages')"></div>
+      <div class="fg"><label>Link URL <small style="color:#64748b">(optional — makes the name a clickable link)</small></label><input type="url" value="${x(item.url)}" oninput="pi_set(${i},'url',this.value);dirty_set('pages')"></div>
       <div class="fg"><label>Description</label><textarea rows="2" oninput="pi_set(${i},'desc',this.value);dirty_set('pages')">${x(item.desc)}</textarea></div>
     </div>
   </div>`;
@@ -1087,6 +1118,18 @@ async function upFeatCover(inp) {
     const url = await uploadImg(inp.files[0], document.getElementById('pages-feat-msg'));
     pages_hf('image_url', url);
     const prev = document.getElementById('pages-feat-prev');
+    if (prev) { prev.src = url; prev.style.display = 'block'; }
+    dirty_set('pages');
+  } catch {}
+}
+
+async function upSeriesImg(key, prevId, inp) {
+  if (!inp.files[0]) return;
+  const msgId = prevId.replace('-prev', '-msg');
+  try {
+    const url = await uploadImg(inp.files[0], document.getElementById(msgId));
+    store.pages.content[key] = url;
+    const prev = document.getElementById(prevId);
     if (prev) { prev.src = url; prev.style.display = 'block'; }
     dirty_set('pages');
   } catch {}
