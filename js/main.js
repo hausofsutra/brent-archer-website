@@ -339,7 +339,7 @@ function renderBookCard(book) {
   return `
     <article class="book-card">
       <div class="book-cover">
-        <img src="${book.cover_url}" alt="${book.title} cover" loading="lazy">
+        <img src="${book.cover_url}" alt="${book.title} by Brent Archer — gay romance book cover" loading="lazy">
         <div class="book-number"><span class="badge badge-dark">Book ${book.number}</span></div>
         ${newReleaseBadge}
       </div>
@@ -433,7 +433,7 @@ function renderAnthologyCard(entry) {
   return `
     <article class="book-card">
       <div class="book-cover">
-        <img src="${entry.cover_url}" alt="${entry.anthology_title} cover" loading="lazy">
+        <img src="${entry.cover_url}" alt="${entry.anthology_title} featuring Brent Archer — gay romance anthology" loading="lazy">
         <div class="book-number"><span class="badge badge-${badge}">${entry.year}</span></div>
       </div>
       <div class="book-meta">
